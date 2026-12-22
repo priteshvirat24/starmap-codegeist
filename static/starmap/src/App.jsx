@@ -1,6 +1,6 @@
 import Icon, { STATE_ICON } from './Icon.jsx';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { call, subscribe, openIssue, isMock } from './api.js';
+import { call, subscribe, openIssue, isMock, onTrace } from './api.js';
 import { layout as computeLayout } from './layout.js';
 import { recompute, withLinks, withoutLinks, addItem, subline } from './model.js';
 import { useCountUp, useReducedMotion } from './hooks.js';
@@ -12,11 +12,24 @@ import Toasts from './Toasts.jsx';
 import Legend from './Legend.jsx';
 import EmptyState, { GoalForm, SeedProgress } from './EmptyState.jsx';
 import ScopePopover, { scopeSummary } from './Scope.jsx';
+import ActivityPanel, { ActivityButton } from './Activity.jsx';
+import NowTry from './NowTry.jsx';
 
 const CHANNEL = 'starmap-events';
 const PENDING_MS = 90000; // keep optimistic changes until Jira search catches up
 const STAGGER = 120;
 
+const LOG_MAX = 200; // evidence-log entries kept in memory
+const TRY_DISMISSED = 'starmap:nowtry:dismissed';
+const RT_IN = 'Forge Realtime · subscribeGlobal starmap-events';
+const PROP_API = (k) => `Jira REST · PUT /rest/api/3/issue/${k}/properties/starmap`;
+const readFlag = (k) => {
+  try {
+    return window.localStorage.getItem(k) === '1';
+  } catch {
+    return false;
+  }
+};
 const EMPTY_ANALYSIS = { score: 0, goals: [], items: [], strays: [], autoFixes: [], questions: [], darkGoals: [], atRiskGoals: [] };
 
 // Product mark: a goal with linked work, drawn in the brand colour.
@@ -104,6 +117,7 @@ function normalize(res) {
     siteUrl: res?.siteUrl || '',
     config: res?.config || null,
     twg: res?.data?.twg || null,
+    seed: res?.seed || null,
   };
 }
 
@@ -172,6 +186,14 @@ export default function App() {
   const [mapSize, setMapSize] = useState(null);
   // Score change from the last heal in this session, for the header's delta chip.
   const [healDelta, setHealDelta] = useState(null);
+  // Evidence log (Activity panel): newest first, collapsed by default.
+  const [log, setLog] = useState([]);
+  const [activityOpen, setActivityOpen] = useState(false);
+  const [unseen, setUnseen] = useState(0);
+  // "Now try" progress for this session; dismissal is remembered on this browser.
+  const [tour, setTour] = useState({ healed: false, openedDark: false, created: false, live: false });
+  const [tryDismissed, setTryDismissed] = useState(() => readFlag(TRY_DISMISSED));
+  const markTour = useCallback((k) => setTour((t) => (t[k] ? t : { ...t, [k]: true })), []);
   const onMapResize = useCallback((sz) => setMapSize((cur) => (cur && cur.width === sz.width && cur.height === sz.height ? cur : sz)), []);
 
   const positions = useRef(new Map());
@@ -193,6 +215,25 @@ export default function App() {
     [dismiss],
   );
   const showError = useCallback((e, retry) => setBanner({ message: e?.message || String(e), retry }), []);
+
+  // ---------- evidence log ----------
+  const logUid = useRef(0);
+  const addLog = useCallback((entries) => {
+    const list = (Array.isArray(entries) ? entries : [entries]).filter(Boolean);
+    if (!list.length) return;
+    // A trace arrives oldest first; the log reads newest first.
+    const stamped = list.map((e) => ({ state: 'ok', at: new Date().toISOString(), id: null, ...e, uid: ++logUid.current })).reverse();
+    setLog((cur) => [...stamped, ...cur].slice(0, LOG_MAX));
+    setUnseen((n) => n + list.length);
+  }, []);
+  // Subscribe before the first load so its trace (Jira search + Teamwork Graph) is logged.
+  // (Effects run in order, and the load below resolves asynchronously after this one.)
+  useEffect(() => onTrace((entries) => addLog(entries)), [addLog]);
+  const toggleActivity = useCallback(() => {
+    setActivityOpen((o) => !o);
+    setUnseen(0);
+  }, []);
+  const closeActivity = useCallback(() => setActivityOpen(false), []);
 
   // ---------- loading ----------
   const applyPending = useCallback((p) => {
@@ -337,6 +378,7 @@ export default function App() {
       return;
     }
     ourBatches.current.add(res.batchId);
+    markTour('healed');
     if (typeof res.scoreBefore === 'number' && typeof res.scoreAfter === 'number') setHealDelta(res.scoreAfter - res.scoreBefore);
     const n = applied.length;
     const total = reduced ? 0 : (n - 1) * STAGGER + 1300;
@@ -462,6 +504,7 @@ export default function App() {
   // ---------- goal actions ----------
   function selectGoal(id) {
     setSelected((cur) => (cur === id ? null : id));
+    if (analysis.goals.find((g) => g.id === id)?.state === 'dark') markTour('openedDark');
     if (rescue && rescue.goalId !== id) setRescue(null);
     if (ghost && ghost.goalId !== id) setGhost(null);
   }
@@ -499,6 +542,7 @@ export default function App() {
     setAnalysis((a) => addItem(a, item));
     setIgnite(goal.id);
     setRescue(null);
+    markTour('created');
     toast({ text: `Created ${key}. "${goal.name}" is on track again.`, icon: 'check', tone: 'success', ttl: 7000 });
     later(() => setIgnite(null), 2800);
     later(() => setSpawnKeys((s2) => { const x = new Set(s2); x.delete(key); return x; }), 3500);
@@ -507,8 +551,43 @@ export default function App() {
 
   // ---------- live events ----------
   const onEventRef = useRef(null);
+  const seenLog = useRef(new Set());
+  // Log what a realtime event proves: which trigger fired, what it wrote, and that it arrived.
+  const logEvent = (ev) => {
+    if (ev.type === 'seed') {
+      const tag = `seed:${ev.state}:${ev.at || ev.done}`;
+      if ((ev.state !== 'done' && ev.state !== 'error') || seenLog.current.has(tag)) return;
+      seenLog.current.add(tag);
+      addLog(
+        ev.state === 'done'
+          ? { event: `Demo data ready in ${ev.projectKey || 'the chosen project'}`, api: 'Forge Events · seed-queue consumer', id: ev.projectKey || null }
+          : { event: `Demo data job failed: ${ev.error || 'unknown error'}`, api: 'Forge Events · seed-queue consumer', id: ev.projectKey || null, state: 'failed' },
+      );
+      return;
+    }
+    if (ev.type === 'heal' && ev.batchId && !ourBatches.current.has(ev.batchId)) {
+      addLog({ event: `Someone else healed ${ev.count || 'some'} links`, api: RT_IN, id: ev.batchId });
+      return;
+    }
+    if (ev.type !== 'star' || !ev.key || !ev.trigger) return; // our own epic creation is logged by its resolver
+    const tag = `star:${ev.key}:${ev.action}:${ev.batchId || ''}`;
+    if (seenLog.current.has(tag)) return;
+    seenLog.current.add(tag);
+    const verb = ev.trigger.includes('created') ? 'created' : 'updated';
+    const pct = ev.confidence != null ? ` (${Math.round(ev.confidence * 100)}%)` : '';
+    const out = [{ event: `Jira issue ${ev.key} ${verb}: "${String(ev.summary || '').slice(0, 80)}"`, api: `Forge trigger · ${ev.trigger}`, id: ev.key }];
+    if (ev.action === 'auto') out.push({ event: `Linked ${ev.key} to ${ev.goalName} on its own${pct}`, api: PROP_API(ev.key), id: ev.batchId ? `${ev.key} · batch ${ev.batchId}` : ev.key });
+    else if (ev.action === 'ask') out.push({ event: `${ev.key} is a close call with ${ev.goalName}: asking instead of linking`, api: 'Starmap engine', id: ev.key, state: 'skipped' });
+    else if (ev.action === 'linked') out.push({ event: `${ev.key} was already linked to ${ev.goalName || 'a goal'}`, api: 'Starmap engine', id: ev.key, state: 'skipped' });
+    else out.push({ event: `${ev.key} matches no goal well enough: left alone`, api: 'Starmap engine', id: ev.key, state: 'skipped' });
+    out.push({ event: 'Live update reached this map', api: RT_IN, id: ev.key });
+    addLog(out);
+    if (verb === 'created') markTour('live');
+  };
+
   onEventRef.current = (ev) => {
     if (!ev || typeof ev !== 'object') return;
+    logEvent(ev);
     if (ev.type === 'seed') {
       setSeed(ev);
       if (ev.state === 'done') {
@@ -615,14 +694,14 @@ export default function App() {
   // Esc closes the innermost layer.
   useEffect(() => {
     const onKey = (e) => {
-      if (e.key !== 'Escape') return;
+      if (e.key !== 'Escape' || activityOpen) return;
       if (goalForm) setGoalForm(false);
       else if (ghost) setGhost(null);
       else if (selected) setSelected(null);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [goalForm, ghost, selected]);
+  }, [goalForm, ghost, selected, activityOpen]);
 
   const openJira = useCallback(
     async (key) => {
@@ -685,6 +764,38 @@ export default function App() {
   // With no active work at all, a percentage would mislead: show a dash instead.
   const noWork = !analysis.items.some((it) => it.active);
   const shownScore = noWork ? '\u2013' : Math.round(displayScore || 0);
+  // "Sample data": the map is scoped to exactly the project the demo was loaded into.
+  const seedInfo = payload?.seed;
+  const demoKey = seedInfo?.state === 'done' && config?.projectKeys?.length === 1 && config.projectKeys[0] === seedInfo.projectKey ? seedInfo.projectKey : null;
+  // "Now try": the core moment, step by step. A step with nothing to act on counts as done.
+  const darkGoal = analysis.goals.find((g) => g.state === 'dark') || null;
+  const darkOpen = !!selectedGoal && selectedGoal.state === 'dark';
+  const trySteps = [
+    { id: 'heal', label: 'Heal links', done: tour.healed || !healCount, action: { label: `Heal ${healCount}`, fn: heal, disabled: healing } },
+    {
+      id: 'open',
+      label: 'Open the goal with no work',
+      done: tour.openedDark || !darkGoal,
+      action: darkGoal ? { label: `Open \u201C${darkGoal.name}\u201D`, fn: () => selectGoal(darkGoal.id) } : null,
+    },
+    {
+      id: 'rescue',
+      label: 'Rescue it, then Create epic',
+      done: tour.created || !darkGoal,
+      action: darkGoal && !(darkOpen && (rescue || rescueLoading)) ? { label: 'Rescue', fn: () => { if (!darkOpen) selectGoal(darkGoal.id); runRescue(darkGoal.id); } } : null,
+    },
+    { id: 'live', label: 'Create a Jira issue and watch it link itself', done: tour.live },
+  ];
+  const tryProgress = tour.healed || tour.openedDark || tour.created || tour.live;
+  const showTry = !isEmpty && !tryDismissed && !viewingDate && (!!demoKey || healCount > 0 || tryProgress);
+  const dismissTry = () => {
+    setTryDismissed(true);
+    try {
+      window.localStorage.setItem(TRY_DISMISSED, '1');
+    } catch {
+      /* private mode: dismissed for this session only */
+    }
+  };
   // Week-on-week change, when at least 8 daily snapshots exist.
   const weekDelta = history.length > 7 ? analysis.score - history[history.length - 8].score : null;
 
@@ -718,6 +829,11 @@ export default function App() {
                     <button className="sm-scope-line" onClick={() => setScopeOpen(true)} title="Change what the map covers">
                       {scopeSummary(config, projectNames)}
                     </button>
+                    {demoKey && (
+                      <span className="sm-lozenge sm-loz-sample" title={`Created by \u201CLoad demo data\u201D in ${demoKey}. The sample issues carry the label starmap-demo.`}>
+                        Sample data
+                      </span>
+                    )}
                   </>
                 )}
               </div>
@@ -734,6 +850,10 @@ export default function App() {
           <span className="sm-live" title="Updates arrive live as work is created in Jira">
             <span className="sm-live-dot" aria-hidden="true" /> Live
           </span>
+          <div className="sm-act-wrap">
+            <ActivityButton open={activityOpen} unseen={unseen} onToggle={toggleActivity} />
+            {activityOpen && <ActivityPanel entries={log} onClose={closeActivity} demoMode={isMock} />}
+          </div>
           <div className="sm-btn-group">
           <div className="sm-scope-wrap">
             <button className="sm-btn sm-scope-btn" onClick={() => setScopeOpen((o) => !o)} aria-expanded={scopeOpen} aria-haspopup="dialog">
@@ -793,6 +913,7 @@ export default function App() {
         </main>
       ) : (
         <>
+          {showTry && <NowTry steps={trySteps} onDismiss={dismissTry} projectKey={demoKey} />}
           <main className={`sm-main${selectedGoal ? ' sm-has-panel' : ''}`}>
             <StarCanvas
               layout={layout}

@@ -1,0 +1,1318 @@
+{
+  "set": "dev",
+  "casesFile": "eval/cases.dev.json",
+  "sha256": "9a74b34b38192a9b69217c586a1c7af76033e49658adadf76c356bd32865f1bb",
+  "ranAt": "2026-12-22T06:20:32.773Z",
+  "metrics": {
+    "engine": {
+      "cases": 42,
+      "casesWithGoal": 27,
+      "casesNull": 15,
+      "autoCorrect": 15,
+      "autoWrongGoal": 0,
+      "askRightGoal": 8,
+      "askWrongGoal": 0,
+      "missed": 4,
+      "correctNoneOnNull": 7,
+      "askedOnNull": 7,
+      "falseLinksOnNull": 1,
+      "autoLinksTotal": 16,
+      "falseLinksTotal": 1,
+      "askedTotal": 15,
+      "autoPrecision": 0.938,
+      "autoPlusAskDecisions": 31,
+      "autoPlusAskRightGoal": 23,
+      "autoPlusAskRightShare": 0.742
+    },
+    "baseline": {
+      "cases": 42,
+      "casesWithGoal": 27,
+      "casesNull": 15,
+      "autoCorrect": 19,
+      "autoWrongGoal": 7,
+      "askRightGoal": 0,
+      "askWrongGoal": 0,
+      "missed": 1,
+      "correctNoneOnNull": 4,
+      "askedOnNull": 0,
+      "falseLinksOnNull": 11,
+      "autoLinksTotal": 37,
+      "falseLinksTotal": 18,
+      "askedTotal": 0,
+      "autoPrecision": 0.514,
+      "autoPlusAskDecisions": 37,
+      "autoPlusAskRightGoal": 19,
+      "autoPlusAskRightShare": 0.514
+    }
+  },
+  "rows": [
+    {
+      "id": "D01",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Show order tracking timeline in My Orders",
+      "expected": "g-support",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-support",
+        "confidence": 0.81,
+        "reasons": [
+          "Shares \"support\", \"order\", \"track\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-fulfilment",
+            "confidence": 0.56
+          },
+          {
+            "goalId": "g-checkout",
+            "confidence": 0.52
+          }
+        ],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "order",
+          "track",
+          "shopper",
+          "support",
+          "ask"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D02",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Refund status page",
+      "expected": "g-support",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-support",
+        "confidence": 0.87,
+        "reasons": [
+          "Shares \"refund\", \"status\", \"return\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-checkout",
+            "confidence": 0.52
+          }
+        ],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "page",
+          "show",
+          "shopper"
+        ],
+        "tiedWith": [
+          "g-support"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "D03",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Remove company name field from checkout form",
+      "expected": "g-checkout",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-checkout",
+        "confidence": 0.68,
+        "reasons": [
+          "Shares \"field\", \"checkout\", \"form\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "field",
+          "checkout",
+          "form"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D04",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Android app push notification opt-in prompt",
+      "expected": "g-mobile",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "confidence": 0.82,
+        "reasons": [
+          "Shares \"push\", \"app\", \"android\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-support",
+            "confidence": 0.42
+          }
+        ],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "shared": [
+          "android",
+          "app",
+          "push",
+          "notification"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D05",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Synonyms for search queries",
+      "expected": "g-search",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-search",
+        "confidence": 0.93,
+        "reasons": [
+          "Shares \"search\", \"synonym\", \"query\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-search",
+        "shared": [
+          "synonym",
+          "search",
+          "query",
+          "storefront",
+          "result",
+          "zero"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D06",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Enforce MFA on the admin console",
+      "expected": "g-security",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-security",
+        "confidence": 0.87,
+        "reasons": [
+          "Shares \"audit\", \"mfa\", \"admin\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "mfa",
+          "admin",
+          "sso",
+          "soc",
+          "audit"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D07",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Pick-list batching in warehouse",
+      "expected": "g-fulfilment",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "confidence": 0.9,
+        "reasons": [
+          "Shares \"warehouse\", \"same\", \"pick\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "shared": [
+          "pick",
+          "warehouse",
+          "pack",
+          "same",
+          "day",
+          "order",
+          "faster"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D08",
+      "tags": [
+        "buzzword-cross"
+      ],
+      "summary": "Alert on checkout API error rate",
+      "expected": "g-reliability",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-reliability",
+        "confidence": 0.5,
+        "reasons": [
+          "Shares \"alert\", \"call\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-checkout",
+            "confidence": 0.45
+          },
+          {
+            "goalId": "g-mobile",
+            "confidence": 0.45
+          }
+        ],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "checkout",
+          "page"
+        ],
+        "tiedWith": [
+          "g-mobile",
+          "g-reliability"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "D09",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Let buyers send back an item without emailing us",
+      "expected": "g-support",
+      "engine": {
+        "action": "none",
+        "goalId": "g-support",
+        "confidence": 0.24,
+        "reasons": [
+          "Shares \"label\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "missed"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "label"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D10",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Fewer steps between basket and paying",
+      "expected": "g-checkout",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "confidence": 0.77,
+        "reasons": [
+          "Shares \"between\", \"basket\", \"step\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "step",
+          "between",
+          "basket",
+          "shopper"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D11",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Keep the shop online when a server dies",
+      "expected": "g-reliability",
+      "engine": {
+        "action": "none",
+        "goalId": "g-reliability",
+        "confidence": 0.38,
+        "reasons": [
+          "Shares \"keep\", \"traffic\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "missed"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-reliability",
+        "shared": [
+          "keep",
+          "traffic"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D12",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Spelling mistakes return nothing when people look for products",
+      "expected": "g-search",
+      "engine": {
+        "action": "none",
+        "goalId": "g-support",
+        "confidence": 0.37,
+        "reasons": [
+          "Shares \"return\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "missed"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "return"
+        ],
+        "tiedWith": [
+          "g-mobile"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "D13",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Who can still log into the payroll tool after they left?",
+      "expected": "g-security",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-security",
+        "confidence": 0.7,
+        "reasons": [
+          "Shares \"tool\", \"log\", \"quarterly\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "log",
+          "tool",
+          "quarterly",
+          "access",
+          "internal"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D14",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Parcels leave the building before the afternoon truck",
+      "expected": "g-fulfilment",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-fulfilment",
+        "confidence": 0.51,
+        "reasons": [
+          "Shares \"leave\", \"before\", \"order\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "shared": [
+          "leave",
+          "before",
+          "order"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D15",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Make the phone app feel snappier on product screens",
+      "expected": "g-mobile",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-mobile",
+        "confidence": 0.54,
+        "reasons": [
+          "Shares \"app\", \"product\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "shopper",
+          "before"
+        ],
+        "tiedWith": [
+          "g-mobile",
+          "g-search"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "D16",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Refund the conference ticket for Tomas",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-support",
+        "confidence": 0.56,
+        "reasons": [
+          "Shares \"refund\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "refund"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D17",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Mobile phone allowance policy for staff",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-mobile",
+        "confidence": 0.62,
+        "reasons": [
+          "Shares \"mobile\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "shared": [
+          "mobile"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D18",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Search the old Confluence space for onboarding docs",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-search",
+        "confidence": 0.52,
+        "reasons": [
+          "Shares \"search\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-mobile",
+            "confidence": 0.41
+          }
+        ],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "shared": [
+          "onboard"
+        ],
+        "tiedWith": [
+          "g-search"
+        ],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D19",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Rename the 'incident' label on the design team's board",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-support",
+        "confidence": 0.35,
+        "reasons": [
+          "Shares \"label\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "label"
+        ],
+        "tiedWith": [
+          "g-reliability"
+        ],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D20",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Express shipping option for the staff swag store",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-checkout",
+        "confidence": 0.54,
+        "reasons": [
+          "Shares \"express\", \"ship\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "express",
+          "ship"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D21",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Return the rented projector to the AV supplier",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-support",
+        "confidence": 0.42,
+        "reasons": [
+          "Shares \"return\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "return"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D22",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Order more laptop stands for the Berlin office",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-fulfilment",
+        "confidence": 0.27,
+        "reasons": [
+          "Shares \"order\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "order"
+        ],
+        "tiedWith": [
+          "g-support",
+          "g-fulfilment"
+        ],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D23",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Upgrade Node to 22",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-reliability",
+        "confidence": 0.18,
+        "reasons": [
+          "Shares \"service\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-reliability",
+        "shared": [
+          "service"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D24",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Fix typo in README",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-search",
+        "confidence": 0.51,
+        "reasons": [
+          "Shares \"typo\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-search",
+        "shared": [
+          "typo"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D25",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Bump eslint to v9",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-checkout",
+        "confidence": 0,
+        "reasons": [],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "none",
+        "goalId": null,
+        "shared": [],
+        "tiedWith": [],
+        "outcome": "correct-none"
+      }
+    },
+    {
+      "id": "D26",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Clean up unused feature flags",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-checkout",
+        "confidence": 0,
+        "reasons": [],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "none",
+        "goalId": null,
+        "shared": [],
+        "tiedWith": [],
+        "outcome": "correct-none"
+      }
+    },
+    {
+      "id": "D27",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Migrate CI from Jenkins to GitHub Actions",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-security",
+        "confidence": 0.3,
+        "reasons": [
+          "Shares \"action\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "action"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D28",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Update copyright year in footer",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-checkout",
+        "confidence": 0,
+        "reasons": [],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "none",
+        "goalId": null,
+        "shared": [],
+        "tiedWith": [],
+        "outcome": "correct-none"
+      }
+    },
+    {
+      "id": "D29",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Tune JVM garbage collection for cart service",
+      "expected": "g-reliability",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-reliability",
+        "confidence": 0.94,
+        "reasons": [
+          "Shares \"service\", \"traffic\" with this goal",
+          "2 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-reliability",
+        "shared": [
+          "service",
+          "traffic"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D30",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Contact form deflection with help articles",
+      "expected": "g-support",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-support",
+        "confidence": 0.95,
+        "reasons": [
+          "Shares \"contact\", \"shopper\" with this goal",
+          "2 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-checkout",
+            "confidence": 0.41
+          }
+        ],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "form",
+          "before",
+          "shopper"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "D31",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Train night shift on new devices",
+      "expected": "g-fulfilment",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "confidence": 0.9,
+        "reasons": [
+          "2 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "none",
+        "goalId": null,
+        "shared": [],
+        "tiedWith": [],
+        "outcome": "missed"
+      }
+    },
+    {
+      "id": "D32",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Fix crash when rotating tablet on gallery",
+      "expected": "g-mobile",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "confidence": 0.92,
+        "reasons": [
+          "Shares \"app\" with this goal",
+          "3 of 3 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "shared": [
+          "app"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D33",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Disk space alerts on log servers",
+      "expected": "g-reliability",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-reliability",
+        "confidence": 0.94,
+        "reasons": [
+          "Shares \"alert\", \"incident\" with this goal",
+          "2 of 2 sibling issues in EP-8 already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-reliability",
+        "shared": [
+          "alert",
+          "incident"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D34",
+      "tags": [
+        "siblings",
+        "siblings-mixed"
+      ],
+      "summary": "Banner artwork for spring sale",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-checkout",
+        "confidence": 0.45,
+        "reasons": [
+          "1 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-reliability",
+            "confidence": 0.45
+          }
+        ],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "none",
+        "goalId": null,
+        "shared": [],
+        "tiedWith": [],
+        "outcome": "correct-none"
+      }
+    },
+    {
+      "id": "D35",
+      "tags": [
+        "siblings",
+        "siblings-misleading"
+      ],
+      "summary": "Bump shared eslint config",
+      "expected": null,
+      "engine": {
+        "action": "auto",
+        "goalId": "g-security",
+        "confidence": 0.92,
+        "reasons": [
+          "Shares \"every\" with this goal",
+          "2 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "false-link-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "every"
+        ],
+        "tiedWith": [
+          "g-fulfilment"
+        ],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "D36",
+      "tags": [
+        "buzzword-cross"
+      ],
+      "summary": "Search results load in under 200ms",
+      "expected": "g-search",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-search",
+        "confidence": 0.88,
+        "reasons": [
+          "Shares \"search\", \"result\", \"query\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-search",
+        "shared": [
+          "search",
+          "result",
+          "storefront",
+          "query",
+          "shopper"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D37",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Out-of-stock items shown as available",
+      "expected": "g-fulfilment",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "confidence": 0.82,
+        "reasons": [
+          "Shares \"stock\", \"warehouse\", \"held\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-reliability",
+            "confidence": 0.42
+          }
+        ],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "shared": [
+          "stock",
+          "warehouse",
+          "order",
+          "held",
+          "manual",
+          "review"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D38",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Encrypt customer addresses at rest",
+      "expected": "g-security",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-security",
+        "confidence": 0.66,
+        "reasons": [
+          "Shares \"audit\", \"rest\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "rest",
+          "audit"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D39",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Wishlist sync between app and website",
+      "expected": "g-mobile",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-mobile",
+        "confidence": 0.49,
+        "reasons": [
+          "Shares \"app\", \"ios\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-checkout",
+            "confidence": 0.45
+          }
+        ],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "between",
+          "shopper"
+        ],
+        "tiedWith": [
+          "g-mobile",
+          "g-search"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "D40",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Filter by size and colour on search results",
+      "expected": "g-search",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-search",
+        "confidence": 0.91,
+        "reasons": [
+          "Shares \"search\", \"filter\", \"result\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-search",
+        "shared": [
+          "filter",
+          "search",
+          "result",
+          "facet"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "D41",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Return label as QR code",
+      "expected": "g-support",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-support",
+        "confidence": 0.81,
+        "reasons": [
+          "Shares \"return\", \"label\", \"contact\" with this goal",
+          "Close call with \"Cut checkout drop-off 20%\", so asking instead of linking"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-checkout",
+            "confidence": 0.7
+          }
+        ],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "shopper",
+          "show",
+          "drop",
+          "off"
+        ],
+        "tiedWith": [
+          "g-support"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "D42",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Courier pickup booking API",
+      "expected": "g-fulfilment",
+      "engine": {
+        "action": "none",
+        "goalId": "g-fulfilment",
+        "confidence": 0.25,
+        "reasons": [
+          "Shares \"warehouse\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "missed"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "shared": [
+          "warehouse"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    }
+  ]
+}

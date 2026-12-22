@@ -27,14 +27,59 @@ const nowIso = () => new Date().toISOString();
 const TWG_CACHE_MS = 10 * 60 * 1000; // Teamwork Graph result reuse window
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
-/** Publish a realtime event; never let a realtime hiccup break the real work. */
+/**
+ * Publish a realtime event; never let a realtime hiccup break the real work.
+ * Returns true when the publish went through (used only for the evidence log).
+ */
 export async function publish(payload) {
   try {
     await publishGlobal(CHANNEL, payload);
+    return true;
   } catch (err) {
     console.warn('Starmap realtime publish failed', err?.message);
+    return false;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Evidence log ("Activity" panel in the UI)
+//
+// Main actions return a small `trace` array next to their usual fields, so a
+// person can see which Atlassian API did what, with the real ids. Entries hold
+// only public identifiers (issue keys, goal ids, batch ids) and short plain
+// text: never tokens, request bodies or descriptions.
+// ---------------------------------------------------------------------------
+
+export const TRACE_API = {
+  search: 'Jira REST · POST /rest/api/3/search/jql',
+  property: (key) => `Jira REST · PUT /rest/api/3/issue/${key}/properties/starmap`,
+  createIssue: 'Jira REST · POST /rest/api/3/issue',
+  twg: 'Teamwork Graph · atlassianUserGoalsAndProjects',
+  realtime: `Forge Realtime · publishGlobal ${CHANNEL}`,
+  kvs: (key) => `Forge KVS · ${key}`,
+  queue: 'Forge Events · Queue seed-queue',
+};
+const TRACE_MAX = 30; // per action: enough to show a heal batch, small enough to stay light
+
+/** One evidence-log entry: { event, api, id, state: 'ok'|'failed'|'skipped', at }. */
+export function traceEntry(event, api, id = null, state = 'ok') {
+  return {
+    event: String(event).slice(0, 160),
+    api,
+    id: id == null ? null : String(id).slice(0, 120),
+    state,
+    at: nowIso(),
+  };
+}
+
+/** Keep a trace short: the first entries plus the closing summary entries. */
+function capTrace(list, tail = 3) {
+  if (list.length <= TRACE_MAX) return list;
+  return [...list.slice(0, TRACE_MAX - tail), ...list.slice(-tail)];
+}
+
+const realtimeTrace = (ok, event, id) =>
+  traceEntry(ok ? event : 'Could not notify open maps (they refresh on their own)', TRACE_API.realtime, id, ok ? 'ok' : 'failed');
 
 /** Engine output is UI-bound: drop the Map (not JSON-serialisable). */
 export function stripAnalysis(analysis) {
@@ -246,12 +291,15 @@ export async function loadData({ asApp = false } = {}) {
  */
 async function mergeAtlassianGoals(data, { asApp, mode = 'all' }) {
   let twg = null;
+  // Where the goals came from, for the evidence log: live | cached | unavailable | hidden.
+  let source = 'unavailable';
   if (mode === 'none') {
-    data.twg = { available: false, reason: 'Atlassian goals are hidden in the current scope.', notes: [], count: 0, mode };
+    data.twg = { available: false, reason: 'Atlassian goals are hidden in the current scope.', notes: [], count: 0, mode, source: 'hidden' };
     return;
   }
   if (asApp) {
     twg = await store.getValue('twg:cache').catch(() => null);
+    if (twg?.available) source = 'cached';
   } else {
     // Teamwork Graph can take seconds; reuse a recent result so every click stays fast.
     // Each person sees only the goals they can access, so the cache is per user.
@@ -261,18 +309,31 @@ async function mergeAtlassianGoals(data, { asApp, mode = 'all' }) {
     const fresh = cached?.at && Date.now() - Date.parse(cached.at) < TWG_CACHE_MS;
     if (fresh) {
       twg = cached;
+      source = 'cached';
     } else {
       const workItems = [...data.epics, ...data.issues].filter((x) => x.id).map((x) => ({ key: x.key, id: String(x.id) }));
       twg = await loadAtlassianGoals({ workItems, timeoutMs: 6000 }).catch((e) => ({ available: false, reason: e.message, goals: [], links: {} }));
       if (twg?.available) {
+        source = 'live';
         const entry = { ...twg, at: nowIso() };
         if (userKey) await store.setValue(userKey, entry).catch(() => {});
         // Background jobs (asApp) only use goal ids for matching and never display this list.
         await store.setValue('twg:cache', entry).catch(() => {});
-      } else if (cached?.available) twg = { ...cached, notes: [...(cached.notes || []), 'Showing the last Teamwork Graph result.'] };
+      } else if (cached?.available) {
+        twg = { ...cached, notes: [...(cached.notes || []), 'Showing the last Teamwork Graph result.'] };
+        source = 'cached';
+      }
     }
   }
-  data.twg = { available: !!twg?.available, reason: twg?.reason || null, notes: twg?.notes || [], count: 0, mode, total: (twg?.goals || []).length };
+  data.twg = {
+    available: !!twg?.available,
+    reason: twg?.reason || null,
+    notes: twg?.notes || [],
+    count: 0,
+    mode,
+    total: (twg?.goals || []).length,
+    source: twg?.available ? source : 'unavailable',
+  };
   if (!twg?.available) return;
   const ours = new Set(data.goals.map((g) => g.id));
   // In 'linked' mode keep only goals that some in-scope work item contributes to.
@@ -394,7 +455,38 @@ export async function getStarmap({ siteUrl } = {}) {
     config,
     seed: seed || { state: 'idle' },
     siteUrl: siteUrl || (await jira.getSiteUrl()),
+    trace: computeLoadTrace(data, config),
   };
+}
+
+/** Evidence for a map load: the Jira search and the Teamwork Graph read. */
+export function computeLoadTrace(data, config) {
+  const items = data.epics.length + data.issues.length;
+  const scope = config?.projectKeys?.length ? config.projectKeys.join(', ') : 'all projects';
+  const twg = data.twg || {};
+  const n = twg.count || 0;
+  // `total` is every goal the graph returned; `count` is how many fit the current scope.
+  const total = Math.max(twg.total || 0, n);
+  const inScope = total > n ? ` (${n} in this scope)` : '';
+  const twgEvent = {
+    live: `Read ${total} Atlassian goal${total === 1 ? '' : 's'} live from Teamwork Graph${inScope}`,
+    cached: `Used ${total} Atlassian goal${total === 1 ? '' : 's'} from the last Teamwork Graph read (cached)${inScope}`,
+    hidden: 'Skipped Atlassian goals (hidden in the current scope)',
+    unavailable: `Teamwork Graph unavailable${twg.reason ? `: ${twg.reason}` : ''}`,
+  }[twg.source || 'unavailable'];
+  return [
+    traceEntry(
+      `Loaded ${items} work item${items === 1 ? '' : 's'} and ${data.requests.length} customer request${data.requests.length === 1 ? '' : 's'}`,
+      TRACE_API.search,
+      scope,
+    ),
+    traceEntry(
+      twgEvent,
+      TRACE_API.twg,
+      `${total} goal${total === 1 ? '' : 's'} · ${twg.source || 'unavailable'}`,
+      twg.source === 'unavailable' || !twg.source ? 'failed' : twg.source === 'hidden' ? 'skipped' : 'ok',
+    ),
+  ];
 }
 
 /**
@@ -431,7 +523,14 @@ export async function heal({ keys, actor = 'auto', asApp = false } = {}) {
     : analysis.autoFixes;
 
   if (!targets.length) {
-    return { batchId: null, applied: [], failed: [], scoreBefore: analysis.score, scoreAfter: analysis.score };
+    return {
+      batchId: null,
+      applied: [],
+      failed: [],
+      scoreBefore: analysis.score,
+      scoreAfter: analysis.score,
+      trace: [traceEntry('Heal found nothing confident enough to link', 'Starmap engine', null, 'skipped')],
+    };
   }
 
   const linkedBy = actor === 'human' ? 'human' : 'auto';
@@ -448,7 +547,12 @@ export async function heal({ keys, actor = 'auto', asApp = false } = {}) {
   const applied = results.filter((r) => !r.error);
   const failed = results.filter((r) => r.error);
   const scoreAfter = computeAnalysis(applyLinks(data, applied.map((a) => ({ key: a.key, goalId: a.goalId })))).score;
-  if (!applied.length) return { batchId: null, applied: [], failed, scoreBefore: analysis.score, scoreAfter: analysis.score };
+  const trace = results.map((r) =>
+    r.error
+      ? traceEntry(`Could not link ${r.key}: ${r.error}`, TRACE_API.property(r.key), r.key, 'failed')
+      : traceEntry(`Linked ${r.key} to ${r.goalName}`, TRACE_API.property(r.key), r.key),
+  );
+  if (!applied.length) return { batchId: null, applied: [], failed, scoreBefore: analysis.score, scoreAfter: analysis.score, trace: capTrace(trace) };
 
   const batchId = newId();
   await store.setValue(`heal:${batchId}`, {
@@ -456,22 +560,28 @@ export async function heal({ keys, actor = 'auto', asApp = false } = {}) {
     items: applied.map((a) => ({ key: a.key, prevGoalIds: a.prevGoalIds, newGoalIds: [a.goalId] })),
   });
   await store.setValue('heal:last', batchId);
-  await publish({ type: 'heal', batchId, count: applied.length, scoreBefore: analysis.score, scoreAfter });
+  const sent = await publish({ type: 'heal', batchId, count: applied.length, scoreBefore: analysis.score, scoreAfter });
+  trace.push(
+    traceEntry(`Saved Undo batch for ${applied.length} link${applied.length === 1 ? '' : 's'}`, TRACE_API.kvs(`heal:${batchId}`), batchId),
+    realtimeTrace(sent, `Told every open map about the heal (alignment ${analysis.score}% to ${scoreAfter}%)`, batchId),
+  );
   return {
     batchId,
     applied: applied.map(({ prevGoalIds, ...a }) => a),
     failed,
     scoreBefore: analysis.score,
     scoreAfter,
+    trace: capTrace(trace),
   };
 }
 
 /** Put every item in a heal batch back to the goals it had before. */
 export async function undoHeal({ batchId, asApp = false } = {}) {
   const id = batchId || (await store.getValue('heal:last'));
-  if (!id) return { restored: 0 };
+  const nothing = (why) => ({ restored: 0, trace: [traceEntry(why, TRACE_API.kvs(id ? `heal:${id}` : 'heal:last'), id || null, 'skipped')] });
+  if (!id) return nothing('Nothing to undo');
   const batch = await store.getValue(`heal:${id}`);
-  if (!batch) return { restored: 0 };
+  if (!batch) return nothing('Undo batch already used or expired');
   const results = await jira.mapLimit(batch.items, 5, async ({ key, prevGoalIds, newGoalIds }) => {
     try {
       const current = (await jira.getProperty(key, { asApp })) || {};
@@ -499,8 +609,14 @@ export async function undoHeal({ batchId, asApp = false } = {}) {
   await store.deleteValue(`heal:${id}`);
   if ((await store.getValue('heal:last')) === id) await store.deleteValue('heal:last');
   const restored = results.filter(Boolean).length;
-  await publish({ type: 'undo', batchId: id, restored, keys: batch.items.map((i) => i.key) });
-  return { restored };
+  const sent = await publish({ type: 'undo', batchId: id, restored, keys: batch.items.map((i) => i.key) });
+  const trace = batch.items.map(({ key }, i) =>
+    results[i]
+      ? traceEntry(`Undid the link on ${key}`, TRACE_API.property(key), key)
+      : traceEntry(`Could not undo ${key}`, TRACE_API.property(key), key, 'failed'),
+  );
+  trace.push(realtimeTrace(sent, `Told every open map about the undo (${restored} restored)`, id));
+  return { restored, trace: capTrace(trace) };
 }
 
 /** A person answered "Does this serve <goal>?" on an item. */
@@ -516,8 +632,14 @@ export async function answerQuestion({ key, goalId, accept }) {
     const rejectedGoalIds = [...new Set([...(prev.rejectedGoalIds || []), goalId])];
     await jira.setProperty(k, { ...prev, goalIds: prev.goalIds || [], rejectedGoalIds, at: nowIso() });
   }
-  await publish({ type: 'answer', key: k, goalId, goalName: goal?.name || null, accept: !!accept });
-  return { ok: true };
+  const sent = await publish({ type: 'answer', key: k, goalId, goalName: goal?.name || null, accept: !!accept });
+  return {
+    ok: true,
+    trace: [
+      traceEntry(accept ? `Linked ${k} to ${goal.name} (confirmed by a person)` : `Recorded "no" for ${k}`, TRACE_API.property(k), k),
+      realtimeTrace(sent, 'Told every open map about the answer', k),
+    ],
+  };
 }
 
 export async function linkItem({ key, goalId }) {
@@ -532,8 +654,11 @@ export async function linkItem({ key, goalId }) {
     reasons: ['Linked by a person'],
     extra: { rejectedGoalIds },
   });
-  await publish({ type: 'link', key: k, goalId: goal.id, goalName: goal.name, removed: false });
-  return { ok: true };
+  const sent = await publish({ type: 'link', key: k, goalId: goal.id, goalName: goal.name, removed: false });
+  return {
+    ok: true,
+    trace: [traceEntry(`Linked ${k} to ${goal.name}`, TRACE_API.property(k), k), realtimeTrace(sent, 'Told every open map about the link', k)],
+  };
 }
 
 export async function unlinkItem({ key, goalId }) {
@@ -544,8 +669,11 @@ export async function unlinkItem({ key, goalId }) {
   const goalIds = (prev.goalIds || []).filter((g) => g !== goalId);
   const rejectedGoalIds = [...new Set([...(prev.rejectedGoalIds || []), goalId])];
   await setLink({ key: k, goalIds, linkedBy: 'human', reasons: ['Unlinked by a person'], extra: { rejectedGoalIds } });
-  await publish({ type: 'link', key: k, goalId, removed: true });
-  return { ok: true };
+  const sent = await publish({ type: 'link', key: k, goalId, removed: true });
+  return {
+    ok: true,
+    trace: [traceEntry(`Unlinked ${k} from its goal`, TRACE_API.property(k), k), realtimeTrace(sent, 'Told every open map about the unlink', k)],
+  };
 }
 
 export async function rescueGoal({ goalId }) {
@@ -601,7 +729,7 @@ export async function createSuggestedEpic({ goalId, suggestion, projectKey }) {
     linkedBy: 'human',
     reasons: [`Created from Starmap rescue for "${goal.name}"`, ...(suggestion.reasons || []).slice(0, 3)],
   });
-  await publish({
+  const sent = await publish({
     type: 'star',
     key: created.key,
     summary: suggestion.title,
@@ -610,7 +738,14 @@ export async function createSuggestedEpic({ goalId, suggestion, projectKey }) {
     confidence: 1,
     action: 'created',
   });
-  return { key: created.key };
+  return {
+    key: created.key,
+    trace: [
+      traceEntry(`Created epic ${created.key} "${String(suggestion.title).slice(0, 80)}" in ${project}`, TRACE_API.createIssue, created.key),
+      traceEntry(`Linked ${created.key} to ${goal.name}`, TRACE_API.property(created.key), created.key),
+      realtimeTrace(sent, 'Told every open map about the new epic', created.key),
+    ],
+  };
 }
 
 export async function whatIf({ dropGoalId }) {
@@ -656,11 +791,16 @@ export async function seedDemo({ projectKey, force = false } = {}) {
   if (!projectKey) throw new Error('Pick a project for the demo universe.');
   const status = (await store.getValue('seed:status')) || { state: 'idle' };
   if (status.state === 'running' && Date.now() - Date.parse(status.at || 0) < SEED_STALE_MS) {
-    return { started: false, running: true, status };
+    return { started: false, running: true, status, trace: [traceEntry('Demo data is already loading', TRACE_API.kvs('seed:status'), projectKey, 'skipped')] };
   }
   if (status.state === 'done' && status.projectKey === projectKey && !force) {
     // The UI offers "Reseed" by calling again with force:true.
-    return { started: false, alreadySeeded: true, status };
+    return {
+      started: false,
+      alreadySeeded: true,
+      status,
+      trace: [traceEntry(`Demo data is already loaded in ${projectKey}`, TRACE_API.kvs('seed:status'), projectKey, 'skipped')],
+    };
   }
   // Check, as the user, that the project exists and has usable issue types.
   const types = await jira.resolveIssueTypes(projectKey);
@@ -671,7 +811,10 @@ export async function seedDemo({ projectKey, force = false } = {}) {
   await store.setValue('seed:status', next);
   await new Queue({ key: 'seed-queue' }).push([{ body: { projectKey, force: !!force, jobToken } }]);
   await publish({ type: 'seed', ...next });
-  return { started: true };
+  return {
+    started: true,
+    trace: [traceEntry(`Queued the demo data job for ${projectKey}`, TRACE_API.queue, projectKey)],
+  };
 }
 
 export async function seedStatus() {
@@ -707,6 +850,8 @@ export function isRelevantEvent(event) {
 export async function onIssueEvent(event) {
   if (!isRelevantEvent(event)) return { skipped: true };
   const key = event.issue.key;
+  // Which Forge trigger fired, so the UI's evidence log can name it.
+  const trigger = String(event.eventType || '').includes('created') ? 'avi:jira:created:issue' : 'avi:jira:updated:issue';
   const data = await loadData({ asApp: true });
   if (!data.goals.length) return { skipped: true, reason: 'no goals' };
   await ensureItem(data, key, { asApp: true });
@@ -719,6 +864,7 @@ export async function onIssueEvent(event) {
     const g = data.goals.find((x) => x.id === item.goalIds[0]);
     await publish({
       type: 'star',
+      trigger,
       key,
       summary: item.summary,
       goalId: g?.id || item.goalIds[0],
@@ -742,6 +888,7 @@ export async function onIssueEvent(event) {
     await store.setValue('heal:last', batchId);
     await publish({
       type: 'star',
+      trigger,
       key,
       summary: item.summary,
       goalId: s.goalId,
@@ -760,6 +907,7 @@ export async function onIssueEvent(event) {
   const action = item.active && s?.goalId && s.action === 'ask' ? 'ask' : 'none';
   await publish({
     type: 'star',
+    trigger,
     key,
     summary: item.summary,
     goalId: action === 'ask' ? s.goalId : null,

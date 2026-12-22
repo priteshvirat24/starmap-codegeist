@@ -44,6 +44,9 @@
   --sm-danger-text: var(--ds-text-danger, #ae2e24);
   --sm-info-bg: var(--ds-background-information, #e9f2ff);
   --sm-info-text: var(--ds-text-information, #0055cc);
+  --sm-discovery-bg: var(--ds-background-discovery, #f3f0ff);
+  --sm-discovery-text: var(--ds-text-discovery, #5e4db2);
+  --sm-mono: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
   --sm-disabled-bg: var(--ds-background-disabled, #091e4208);
   --sm-disabled-text: var(--ds-text-disabled, #091e424f);
   --sm-input-bg: var(--ds-background-input, #ffffff);
@@ -97,6 +100,8 @@ html[data-color-mode='dark'] {
   --sm-danger-text: var(--ds-text-danger, #fd9891);
   --sm-info-bg: var(--ds-background-information, #1c2b41);
   --sm-info-text: var(--ds-text-information, #85b8ff);
+  --sm-discovery-bg: var(--ds-background-discovery, #2b273f);
+  --sm-discovery-text: var(--ds-text-discovery, #b8acf6);
   --sm-disabled-bg: var(--ds-background-disabled, #bcd6f00a);
   --sm-disabled-text: var(--ds-text-disabled, #bfdbf847);
   --sm-input-bg: var(--ds-background-input, #22272b);
@@ -627,3 +632,101 @@ html[data-color-mode='dark'] .sm-acc-orange { --acc: var(--ds-icon-accent-orange
 @media (prefers-reduced-motion: reduce) {
   .sm-card:hover { transform: none; }
 }
+
+/* =====================================================================
+   Judge path: evidence log (Activity), "Now try" steps, sample-data label,
+   one-click first run. Same tokens, radii and type scale as above.
+   ===================================================================== */
+
+/* "Sample data" lozenge next to the scope text */
+.sm-loz-sample { margin-left: 8px; height: 18px; vertical-align: 1px; background: var(--sm-discovery-bg); color: var(--sm-discovery-text); cursor: help; }
+
+/* Activity: header toggle + panel */
+.sm-act-wrap { position: relative; }
+.sm-act-btn { height: 32px; }
+.sm-act-btn .sm-icon { color: var(--sm-icon-subtle); }
+.sm-act-btn-on { background: var(--sm-selected-bg); color: var(--sm-info-text); }
+.sm-act-btn-on .sm-icon { color: currentColor; }
+.sm-act-btn-on:hover:not(:disabled) { background: var(--sm-selected-bg); }
+.sm-act-count { background: var(--sm-brand); color: var(--sm-on-brand); }
+.sm-activity {
+  position: absolute; top: calc(100% + 8px); left: 0; z-index: 56; width: 440px; max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 96px); display: flex; flex-direction: column; border-radius: 8px;
+  background: var(--sm-overlay); color: var(--sm-text); box-shadow: var(--sm-shadow-overlay); animation: sm-fade 140ms ease-out;
+}
+.sm-act-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 14px 12px 10px 16px; border-bottom: 1px solid var(--sm-border); }
+.sm-act-title { margin: 0; font-size: 16px; line-height: 20px; font-weight: 653; color: var(--sm-text); }
+.sm-act-sub { margin: 2px 0 0; font-size: 12px; line-height: 16px; color: var(--sm-subtle); font-variant-numeric: tabular-nums; }
+.sm-act-head .sm-icon-btn { width: 28px; height: 28px; margin-top: -4px; }
+.sm-act-demo { display: flex; align-items: center; gap: 6px; margin: 0; padding: 8px 16px; font-size: 12px; line-height: 16px; background: var(--sm-info-bg); color: var(--sm-info-text); }
+.sm-act-empty { margin: 0; padding: 20px 16px; font-size: 14px; color: var(--sm-subtle); }
+.sm-act-list { list-style: none; margin: 0; padding: 4px 0; overflow-y: auto; }
+.sm-act-item { display: grid; grid-template-columns: 16px 1fr; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--sm-border); animation: sm-fade 160ms ease-out; }
+.sm-act-item:last-child { border-bottom: 0; }
+.sm-act-icon { margin-top: 2px; }
+.sm-act-ok .sm-act-icon { color: var(--sm-icon-success); }
+.sm-act-failed .sm-act-icon { color: var(--sm-icon-danger); }
+.sm-act-skipped .sm-act-icon { color: var(--sm-icon-subtle); }
+.sm-act-body { min-width: 0; }
+.sm-act-event { margin: 0; font-size: 14px; line-height: 20px; color: var(--sm-text); overflow-wrap: anywhere; text-wrap: pretty; }
+.sm-act-api { margin: 2px 0 0; font-family: var(--sm-mono); font-size: 12px; line-height: 16px; color: var(--sm-subtle); overflow-wrap: anywhere; }
+.sm-act-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-top: 6px; }
+.sm-act-id { font-family: var(--sm-mono); font-size: 12px; line-height: 20px; padding: 0 6px; border-radius: 3px; background: var(--sm-neutral); color: var(--sm-text); overflow-wrap: anywhere; }
+.sm-act-state { height: 18px; }
+.sm-act-ok .sm-act-state { background: var(--sm-success-bg); color: var(--sm-success-text); }
+.sm-act-failed .sm-act-state { background: var(--sm-danger-bg); color: var(--sm-danger-text); }
+.sm-act-skipped .sm-act-state { background: var(--sm-neutral); color: var(--sm-subtle); }
+.sm-act-time { margin-left: auto; font-size: 12px; color: var(--sm-subtlest); font-variant-numeric: tabular-nums; }
+
+/* "Now try" step bar, above the map */
+.sm-try {
+  display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 6px 6px 14px; margin: -4px 0 -4px;
+  border: 1px solid var(--sm-border); border-radius: 8px; background: var(--sm-sunken); animation: sm-fade 200ms var(--sm-out) both;
+}
+.sm-try-title { flex: none; font-size: 12px; line-height: 16px; font-weight: 653; color: var(--sm-subtle); }
+.sm-try-steps { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; }
+.sm-try-step { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px 0 4px; border-radius: 16px; font-size: 14px; color: var(--sm-subtle); transition: background-color 200ms ease, color 200ms ease; }
+.sm-try-step + .sm-try-step::before { content: ''; width: 12px; height: 1px; margin: 0 4px 0 -6px; background: var(--sm-border-bold); opacity: 0.5; }
+.sm-try-num { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 653; font-variant-numeric: tabular-nums; background: var(--sm-neutral); color: var(--sm-subtle); }
+.sm-try-done { color: var(--sm-subtle); }
+.sm-try-done .sm-try-label { text-decoration: line-through; text-decoration-color: var(--sm-border-bold); }
+.sm-try-done .sm-try-num { background: var(--sm-success-bg); color: var(--sm-icon-success); animation: sm-loz-in 300ms var(--sm-glide) both; }
+.sm-try-current { padding-right: 4px; background: var(--sm-selected-bg); color: var(--sm-text); box-shadow: inset 0 0 0 1px var(--sm-border-selected); }
+.sm-try-current .sm-try-num { background: var(--sm-brand); color: var(--sm-on-brand); }
+.sm-try-current .sm-try-label { font-weight: 600; }
+.sm-try-current .sm-btn { border-radius: 14px; }
+.sm-try-sample { display: inline-flex; align-items: center; gap: 4px; padding-left: 8px; border-left: 1px solid var(--sm-border); }
+.sm-try-sample-text { font-family: var(--sm-mono); font-size: 12px; line-height: 20px; padding: 2px 8px; border-radius: 3px; background: var(--sm-surface); color: var(--sm-text); box-shadow: inset 0 0 0 1px var(--sm-border); user-select: all; }
+.sm-try-copy { background: var(--sm-surface); }
+.sm-try-hint { font-size: 12px; color: var(--sm-subtle); }
+.sm-try-close { margin-left: auto; width: 28px; height: 28px; }
+
+/* first run: one obvious button and one honest line */
+.sm-quick { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sm-btn-hero { height: 40px; padding: 0 20px; font-size: 14px; font-weight: 600; box-shadow: var(--sm-shadow-raised); }
+.sm-btn-hero .sm-icon { width: 16px; height: 16px; }
+.sm-quick-line { margin: 0 auto; max-width: 470px; font-size: 14px; color: var(--sm-subtle); text-wrap: pretty; }
+.sm-quick-line strong { color: var(--sm-text); font-weight: 600; }
+.sm-quick-select { display: inline-block; width: auto; max-width: 240px; min-height: 28px; padding: 2px 6px; margin: 2px 0; vertical-align: baseline; }
+.sm-quick-alt { margin: 18px 0 0; font-size: 14px; color: var(--sm-subtle); }
+.sm-quick-alt .sm-btn-link { height: auto; padding: 0 2px; font-weight: 500; }
+
+@media (max-width: 1000px) {
+  .sm-try { align-items: flex-start; }
+  .sm-try-title { padding-top: 8px; }
+}
+
+/* Wide screens: keep the header on one row; the score's subline wraps instead of
+   pushing the actions onto a second line. */
+@media (min-width: 1001px) {
+  .sm-header { flex-wrap: nowrap; }
+  .sm-brand, .sm-actions { flex: none; }
+  .sm-actions { flex-wrap: nowrap; }
+  .sm-score { flex: 0 1 auto; }
+  .sm-score-num { flex: none; }
+  .sm-subline { text-wrap: pretty; }
+}
+.sm-try-compact .sm-try-done { padding-right: 0; }
+.sm-try-compact .sm-try-done .sm-try-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sm-act-api { overflow-wrap: normal; }
+.sm-act-seg { white-space: nowrap; }

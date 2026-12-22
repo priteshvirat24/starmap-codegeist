@@ -17,6 +17,8 @@ const P = {
   info: <><circle cx="8" cy="8" r="6" /><path d="M8 7.2V11" /><circle cx="8" cy="5" r="0.4" fill="currentColor" /></>,
   chevronUp: <path d="m4 10 4-4 4 4" />,
   chevronDown: <path d="m4 6 4 4 4-4" />,
+  activity: <path d="M1.8 8.5h2.6l1.8-4.6 3.4 8.4 1.8-3.8h2.8" />,
+  copy: <><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" /><path d="M10.5 3.5v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h.5" /></>,
   alert: <><circle cx="8" cy="8" r="6.2" /><path d="M8 4.8v3.6" /><circle cx="8" cy="11" r="0.4" fill="currentColor" /></>,
 };
 

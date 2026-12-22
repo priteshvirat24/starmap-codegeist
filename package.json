@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node --test test/*.test.js",
     "build:ui": "npm --prefix static/starmap run build",
-    "lint": "forge lint"
+    "lint": "forge lint",
+    "eval": "node eval/run.mjs"
   },
   "license": "MIT",
   "dependencies": {

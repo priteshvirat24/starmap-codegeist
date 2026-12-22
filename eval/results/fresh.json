@@ -1,0 +1,804 @@
+{
+  "set": "fresh",
+  "casesFile": "eval/cases.fresh.json",
+  "sha256": "6b7488fe3709a3699f467e9956e50760aaa3d026fdaebe30ccd7a35ca38f85e1",
+  "ranAt": "2026-12-22T06:20:32.773Z",
+  "metrics": {
+    "engine": {
+      "cases": 26,
+      "casesWithGoal": 18,
+      "casesNull": 8,
+      "autoCorrect": 7,
+      "autoWrongGoal": 1,
+      "askRightGoal": 5,
+      "askWrongGoal": 2,
+      "missed": 3,
+      "correctNoneOnNull": 4,
+      "askedOnNull": 4,
+      "falseLinksOnNull": 0,
+      "autoLinksTotal": 8,
+      "falseLinksTotal": 1,
+      "askedTotal": 11,
+      "autoPrecision": 0.875,
+      "autoPlusAskDecisions": 19,
+      "autoPlusAskRightGoal": 12,
+      "autoPlusAskRightShare": 0.632
+    },
+    "baseline": {
+      "cases": 26,
+      "casesWithGoal": 18,
+      "casesNull": 8,
+      "autoCorrect": 9,
+      "autoWrongGoal": 7,
+      "askRightGoal": 0,
+      "askWrongGoal": 0,
+      "missed": 2,
+      "correctNoneOnNull": 1,
+      "askedOnNull": 0,
+      "falseLinksOnNull": 7,
+      "autoLinksTotal": 23,
+      "falseLinksTotal": 14,
+      "askedTotal": 0,
+      "autoPrecision": 0.391,
+      "autoPlusAskDecisions": 23,
+      "autoPlusAskRightGoal": 9,
+      "autoPlusAskRightShare": 0.391
+    }
+  },
+  "rows": [
+    {
+      "id": "F01",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Self-serve exchange for wrong size",
+      "expected": "g-support",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-support",
+        "confidence": 0.85,
+        "reasons": [
+          "Shares \"self\", \"serve\", \"writ\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "self",
+          "serve",
+          "shopper",
+          "order",
+          "writ",
+          "desk"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F02",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Show total price including tax earlier",
+      "expected": "g-checkout",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-checkout",
+        "confidence": 0.56,
+        "reasons": [
+          "Shares \"show\", \"checkout\", \"abandon\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "show",
+          "shopper",
+          "abandon",
+          "step",
+          "checkout"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F03",
+      "tags": [
+        "easy"
+      ],
+      "summary": "In-app biometric login",
+      "expected": "g-mobile",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "confidence": 0.78,
+        "reasons": [
+          "Shares \"app\", \"sign\", \"ios\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "shared": [
+          "app",
+          "sign",
+          "ios",
+          "android"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F04",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Autocomplete suggestions in the search box",
+      "expected": "g-search",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-search",
+        "confidence": 0.74,
+        "reasons": [
+          "Shares \"search\", \"storefront\", \"shopper\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-search",
+        "shared": [
+          "search",
+          "shopper",
+          "storefront"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F05",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Weekly review of production database access",
+      "expected": "g-security",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-security",
+        "confidence": 0.53,
+        "reasons": [
+          "Shares \"access\", \"review\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-reliability",
+            "confidence": 0.4
+          }
+        ],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "review",
+          "access"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F06",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Same-day cutoff countdown on warehouse dashboard",
+      "expected": "g-fulfilment",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "confidence": 0.91,
+        "reasons": [
+          "Shares \"same\", \"day\", \"warehouse\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "shared": [
+          "same",
+          "day",
+          "warehouse",
+          "order",
+          "leave",
+          "before",
+          "2pm"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F07",
+      "tags": [
+        "easy"
+      ],
+      "summary": "Redis cluster failover test",
+      "expected": "g-reliability",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-reliability",
+        "confidence": 0.44,
+        "reasons": [
+          "Shares \"failover\", \"storefront\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-reliability",
+        "shared": [
+          "failover",
+          "storefront"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F08",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Buyers keep emailing to ask when their money comes back",
+      "expected": "g-support",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-support",
+        "confidence": 0.49,
+        "reasons": [
+          "Shares \"ask\", \"return\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-right-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "ask",
+          "return"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F09",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Paying takes too many taps",
+      "expected": "g-checkout",
+      "engine": {
+        "action": "none",
+        "goalId": "g-checkout",
+        "confidence": 0.18,
+        "reasons": [
+          "Shares \"before\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "missed"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "before"
+        ],
+        "tiedWith": [
+          "g-fulfilment"
+        ],
+        "outcome": "auto-correct"
+      }
+    },
+    {
+      "id": "F10",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "People type 'tshirt' and get nothing",
+      "expected": "g-search",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-security",
+        "confidence": 0.49,
+        "reasons": [
+          "Shares \"type\" with this goal"
+        ],
+        "alternatives": [
+          {
+            "goalId": "g-fulfilment",
+            "confidence": 0.45
+          }
+        ],
+        "outcome": "ask-wrong-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "type"
+        ],
+        "tiedWith": [
+          "g-fulfilment"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "F11",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Wipe leavers' laptops and close their accounts the same day",
+      "expected": "g-security",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "confidence": 0.79,
+        "reasons": [
+          "Shares \"same\", \"day\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-wrong"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "shared": [
+          "same",
+          "day"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "F12",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Boxes are sitting on the dock overnight",
+      "expected": "g-fulfilment",
+      "engine": {
+        "action": "none",
+        "goalId": "g-support",
+        "confidence": 0.39,
+        "reasons": [
+          "Shares \"label\", \"print\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "missed"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "label",
+          "print"
+        ],
+        "tiedWith": [],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "F13",
+      "tags": [
+        "paraphrase"
+      ],
+      "summary": "Page someone when the site goes dark at night",
+      "expected": "g-reliability",
+      "engine": {
+        "action": "none",
+        "goalId": "g-search",
+        "confidence": 0.38,
+        "reasons": [
+          "Shares \"site\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "missed"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "page"
+        ],
+        "tiedWith": [
+          "g-mobile",
+          "g-reliability",
+          "g-search"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "F14",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Refund duplicate charge on our AWS bill",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-support",
+        "confidence": 0.53,
+        "reasons": [
+          "Shares \"refund\", \"ask\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-support",
+        "shared": [
+          "refund",
+          "ask"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "F15",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Order pizza for the hackathon",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-fulfilment",
+        "confidence": 0.33,
+        "reasons": [
+          "Shares \"order\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "order"
+        ],
+        "tiedWith": [
+          "g-support",
+          "g-fulfilment"
+        ],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "F16",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Search for a new office in Lisbon",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-search",
+        "confidence": 0.63,
+        "reasons": [
+          "Shares \"search\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-search",
+        "shared": [
+          "search"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "F17",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Push the marketing site redesign to next quarter",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-search",
+        "confidence": 0.44,
+        "reasons": [
+          "Shares \"site\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "shared": [
+          "push"
+        ],
+        "tiedWith": [
+          "g-search"
+        ],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "F18",
+      "tags": [
+        "buzzword-trap"
+      ],
+      "summary": "Security badge for the new contractor",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-security",
+        "confidence": 0.22,
+        "reasons": [
+          "Shares \"access\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "access"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "F19",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Upgrade React to 19 in the admin UI",
+      "expected": null,
+      "engine": {
+        "action": "ask",
+        "goalId": "g-security",
+        "confidence": 0.4,
+        "reasons": [
+          "Shares \"admin\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "asked-on-null"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-security",
+        "shared": [
+          "admin"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "F20",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Delete stale git branches",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-fulfilment",
+        "confidence": 0.38,
+        "reasons": [
+          "Shares \"day\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "shared": [
+          "day"
+        ],
+        "tiedWith": [],
+        "outcome": "false-link-on-null"
+      }
+    },
+    {
+      "id": "F21",
+      "tags": [
+        "chore"
+      ],
+      "summary": "Update the team's holiday rota",
+      "expected": null,
+      "engine": {
+        "action": "none",
+        "goalId": "g-checkout",
+        "confidence": 0,
+        "reasons": [],
+        "alternatives": [],
+        "outcome": "correct-none"
+      },
+      "baseline": {
+        "action": "none",
+        "goalId": null,
+        "shared": [],
+        "tiedWith": [],
+        "outcome": "correct-none"
+      }
+    },
+    {
+      "id": "F22",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Freeze deploys during Black Friday week",
+      "expected": "g-reliability",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-reliability",
+        "confidence": 0.9,
+        "reasons": [
+          "2 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "none",
+        "goalId": null,
+        "shared": [],
+        "tiedWith": [],
+        "outcome": "missed"
+      }
+    },
+    {
+      "id": "F23",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Ergonomic bench height for packers",
+      "expected": "g-fulfilment",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-fulfilment",
+        "confidence": 0.91,
+        "reasons": [
+          "Shares \"faster\" with this goal",
+          "2 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "shared": [
+          "faster"
+        ],
+        "tiedWith": [
+          "g-reliability",
+          "g-fulfilment"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "F24",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Add screenshots to the top 10 articles",
+      "expected": "g-support",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-support",
+        "confidence": 0.9,
+        "reasons": [
+          "2 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "none",
+        "goalId": null,
+        "shared": [],
+        "tiedWith": [],
+        "outcome": "missed"
+      }
+    },
+    {
+      "id": "F25",
+      "tags": [
+        "siblings"
+      ],
+      "summary": "Localise app store listing for Germany",
+      "expected": "g-mobile",
+      "engine": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "confidence": 0.93,
+        "reasons": [
+          "Shares \"app\" with this goal",
+          "2 of 2 sibling issues in EVAL-EP already serve this goal"
+        ],
+        "alternatives": [],
+        "outcome": "auto-correct"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-checkout",
+        "shared": [
+          "shopper"
+        ],
+        "tiedWith": [
+          "g-support",
+          "g-mobile",
+          "g-search"
+        ],
+        "outcome": "auto-wrong"
+      }
+    },
+    {
+      "id": "F26",
+      "tags": [
+        "buzzword-cross"
+      ],
+      "summary": "Search API timeouts during sale",
+      "expected": "g-reliability",
+      "engine": {
+        "action": "ask",
+        "goalId": "g-search",
+        "confidence": 0.65,
+        "reasons": [
+          "Shares \"search\" with this goal"
+        ],
+        "alternatives": [],
+        "outcome": "ask-wrong-goal"
+      },
+      "baseline": {
+        "action": "auto",
+        "goalId": "g-mobile",
+        "shared": [
+          "product"
+        ],
+        "tiedWith": [
+          "g-search"
+        ],
+        "outcome": "auto-wrong"
+      }
+    }
+  ]
+}

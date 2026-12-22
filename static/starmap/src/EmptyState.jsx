@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { call } from './api.js';
+import Icon from './Icon.jsx';
 
 // A small picture of what the map will show: a goal card with work linked to it,
 // and one item that is not linked yet.
@@ -206,15 +207,122 @@ export function DemoSeedPanel({ onSeedStarted, onReload, onError, onBack, backLa
           </button>
         )}
         <button className="sm-btn sm-btn-primary" onClick={() => seed(false)} disabled={!projectKey || starting}>
-          {starting ? 'Starting\u2026' : 'Seed the universe'}
+          {starting ? 'Starting\u2026' : 'Load demo data'}
         </button>
       </div>
     </>
   );
 }
 
+// The demo's real size (src/data/demoUniverse.js), said plainly before anything is created.
+const DEMO_SIZE = '4 sample goals and 101 sample Jira issues (9 epics, 52 stories, 40 customer requests)';
+
+/** Software projects first; the demo needs a project with Story/Task issue types. */
+function sortProjects(list) {
+  return [...(list || [])].sort((a, b) => (a.type === 'software' ? 0 : 1) - (b.type === 'software' ? 0 : 1));
+}
+
+/**
+ * First run: one primary button that loads the demo into a project, with one line that
+ * says exactly what it creates and where. With exactly one software project it is
+ * preselected and named; with several, a small inline picker chooses.
+ */
+function QuickDemo({ onSeedStarted, onReload, onError }) {
+  const [projects, setProjects] = useState(null);
+  const [projectKey, setProjectKey] = useState('');
+  const [starting, setStarting] = useState(false);
+  const [already, setAlready] = useState(null);
+
+  useEffect(() => {
+    let alive = true;
+    call('listProjects')
+      .then((list) => {
+        if (!alive) return;
+        const sorted = sortProjects(list);
+        setProjects(sorted);
+        setProjectKey(sorted[0]?.key || '');
+      })
+      .catch((e) => {
+        if (!alive) return;
+        setProjects([]);
+        onError(e);
+      });
+    return () => {
+      alive = false;
+    };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function seed(force = false) {
+    setStarting(true);
+    try {
+      const res = await call('seedDemo', { projectKey, force });
+      if (res && res.started === false) {
+        if (res.status?.state === 'running') onSeedStarted(res.status);
+        else setAlready(res.status || { projectKey });
+        return;
+      }
+      onSeedStarted({ state: 'running', step: 'Starting', done: 0, total: 0, projectKey });
+    } catch (e) {
+      onError(e, () => seed(force));
+    } finally {
+      setStarting(false);
+    }
+  }
+
+  const software = (projects || []).filter((p) => p.type === 'software');
+  const chosen = (projects || []).find((p) => p.key === projectKey);
+  // A picker only when there is a real choice: one software project is simply used.
+  const needsPicker = !!projects && (software.length > 1 || (!software.length && projects.length > 1));
+
+  return (
+    <div className="sm-quick">
+      <button className="sm-btn sm-btn-primary sm-btn-hero" onClick={() => seed(false)} disabled={!projectKey || starting}>
+        <Icon name="star" size={16} /> {starting ? 'Starting\u2026' : 'Load demo data (1 click)'}
+      </button>
+      {!projects && <p className="sm-quick-line">Finding a project to put the sample issues in{'\u2026'}</p>}
+      {projects && !projects.length && (
+        <p className="sm-quick-line sm-error-text">Starmap needs a Jira project to put the sample issues in. Create a project, then reload this page.</p>
+      )}
+      {projects && projects.length > 0 && (
+        <p className="sm-quick-line">
+          Creates {DEMO_SIZE} in{' '}
+          {needsPicker ? (
+            <select className="sm-select sm-quick-select" value={projectKey} onChange={(e) => setProjectKey(e.target.value)} aria-label="Project for the sample issues">
+              {projects.map((p) => (
+                <option key={p.key} value={p.key}>
+                  {p.name} ({p.key})
+                </option>
+              ))}
+            </select>
+          ) : (
+            <strong>
+              {chosen?.name} ({chosen?.key})
+            </strong>
+          )}
+          . Nothing outside that project changes.
+        </p>
+      )}
+      {already && (
+        <div className="sm-seed" role="status">
+          <p className="sm-muted">
+            Demo data is already loaded{already.projectKey ? ` in ${already.projectKey}` : ''}. Reload to see it, or load it again to recreate the sample issues.
+          </p>
+          <div className="sm-form-actions">
+            <button className="sm-btn sm-btn-subtle sm-btn-sm" onClick={onReload}>
+              Reload
+            </button>
+            <button className="sm-btn sm-btn-primary sm-btn-sm" onClick={() => seed(true)} disabled={starting}>
+              Load again
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function EmptyState({ seedStatus, onSeedStarted, onRetrySeed, onReload, onGoalSaved, onError }) {
-  const [mode, setMode] = useState(null); // null | demo | goal
+  const [mode, setMode] = useState(null); // null | goal
   const running = seedStatus && seedStatus.state === 'running';
 
   return (
@@ -226,20 +334,17 @@ export default function EmptyState({ seedStatus, onSeedStarted, onRetrySeed, onR
           Starmap links every Jira work item to the goal it serves. Work that serves no goal, stalled goals and goals nobody is working on become obvious at a glance.
         </p>
         {(running || seedStatus?.state === 'done' || seedStatus?.state === 'error') && <SeedProgress status={seedStatus} onRetry={onRetrySeed} />}
+        {running && <p className="sm-quick-line">The map opens on its own when the sample data is ready.</p>}
         {!mode && !running && (
-          <div className="sm-empty-actions">
-            <button className="sm-btn sm-btn-primary" onClick={() => setMode('demo')}>
-              Load demo universe
-            </button>
-            <button className="sm-btn sm-btn-subtle" onClick={() => setMode('goal')}>
-              Create a goal
-            </button>
-          </div>
-        )}
-        {mode === 'demo' && !running && (
-          <div className="sm-empty-panel">
-            <DemoSeedPanel onSeedStarted={onSeedStarted} onReload={onReload} onError={onError} onBack={() => setMode(null)} />
-          </div>
+          <>
+            <QuickDemo onSeedStarted={onSeedStarted} onReload={onReload} onError={onError} />
+            <p className="sm-quick-alt">
+              Using your own goals instead?{' '}
+              <button className="sm-btn sm-btn-link" onClick={() => setMode('goal')}>
+                Create a goal
+              </button>
+            </p>
+          </>
         )}
         {mode === 'goal' && (
           <div className="sm-empty-panel">

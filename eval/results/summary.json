@@ -1,0 +1,96 @@
+{
+  "ranAt": "2026-12-22T06:20:32.773Z",
+  "engineThresholds": {
+    "AUTO_THRESHOLD": 0.75,
+    "ASK_THRESHOLD": 0.4
+  },
+  "now": "2026-12-22T09:00:00Z",
+  "sets": {
+    "dev": {
+      "sha256": "9a74b34b38192a9b69217c586a1c7af76033e49658adadf76c356bd32865f1bb",
+      "engine": {
+        "cases": 42,
+        "casesWithGoal": 27,
+        "casesNull": 15,
+        "autoCorrect": 15,
+        "autoWrongGoal": 0,
+        "askRightGoal": 8,
+        "askWrongGoal": 0,
+        "missed": 4,
+        "correctNoneOnNull": 7,
+        "askedOnNull": 7,
+        "falseLinksOnNull": 1,
+        "autoLinksTotal": 16,
+        "falseLinksTotal": 1,
+        "askedTotal": 15,
+        "autoPrecision": 0.938,
+        "autoPlusAskDecisions": 31,
+        "autoPlusAskRightGoal": 23,
+        "autoPlusAskRightShare": 0.742
+      },
+      "baseline": {
+        "cases": 42,
+        "casesWithGoal": 27,
+        "casesNull": 15,
+        "autoCorrect": 19,
+        "autoWrongGoal": 7,
+        "askRightGoal": 0,
+        "askWrongGoal": 0,
+        "missed": 1,
+        "correctNoneOnNull": 4,
+        "askedOnNull": 0,
+        "falseLinksOnNull": 11,
+        "autoLinksTotal": 37,
+        "falseLinksTotal": 18,
+        "askedTotal": 0,
+        "autoPrecision": 0.514,
+        "autoPlusAskDecisions": 37,
+        "autoPlusAskRightGoal": 19,
+        "autoPlusAskRightShare": 0.514
+      }
+    },
+    "fresh": {
+      "sha256": "6b7488fe3709a3699f467e9956e50760aaa3d026fdaebe30ccd7a35ca38f85e1",
+      "engine": {
+        "cases": 26,
+        "casesWithGoal": 18,
+        "casesNull": 8,
+        "autoCorrect": 7,
+        "autoWrongGoal": 1,
+        "askRightGoal": 5,
+        "askWrongGoal": 2,
+        "missed": 3,
+        "correctNoneOnNull": 4,
+        "askedOnNull": 4,
+        "falseLinksOnNull": 0,
+        "autoLinksTotal": 8,
+        "falseLinksTotal": 1,
+        "askedTotal": 11,
+        "autoPrecision": 0.875,
+        "autoPlusAskDecisions": 19,
+        "autoPlusAskRightGoal": 12,
+        "autoPlusAskRightShare": 0.632
+      },
+      "baseline": {
+        "cases": 26,
+        "casesWithGoal": 18,
+        "casesNull": 8,
+        "autoCorrect": 9,
+        "autoWrongGoal": 7,
+        "askRightGoal": 0,
+        "askWrongGoal": 0,
+        "missed": 2,
+        "correctNoneOnNull": 1,
+        "askedOnNull": 0,
+        "falseLinksOnNull": 7,
+        "autoLinksTotal": 23,
+        "falseLinksTotal": 14,
+        "askedTotal": 0,
+        "autoPrecision": 0.391,
+        "autoPlusAskDecisions": 23,
+        "autoPlusAskRightGoal": 9,
+        "autoPlusAskRightShare": 0.391
+      }
+    }
+  }
+}

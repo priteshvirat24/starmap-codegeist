@@ -2,7 +2,8 @@
 // Forge bridge is unavailable (npm run dev / vite preview). It keeps state in
 // memory so heal / undo / answer / rescue / create all behave like the backend.
 // URL flags: ?real mimics a live site (17 Atlassian goals from Teamwork Graph, ~90 unlinked items),
-// ?twgdown makes Teamwork Graph unavailable, ?empty starts from the empty state, ?fail makes getStarmap error, ?seedfail makes the first seed fail, ?nolive skips the live star, ?noitems keeps the goals but no work.
+// ?twgdown makes Teamwork Graph unavailable, ?empty starts from the empty state, ?fail makes getStarmap error, ?seedfail makes the first seed fail, ?nolive skips the live star, ?noitems keeps the goals but no work,
+// ?demo starts as if the demo data was already loaded into MOB ("Sample data" label), ?oneproj lists a single software project.
 
 import { recompute, isActiveStatus } from './model.js';
 
@@ -294,9 +295,18 @@ function scoped() {
   const data = { ...state.data, goals: [...state.data.goals, ...extra], epics, issues };
   return { data, twg };
 }
+// Evidence-log entries shaped like the backend's (see service.js traceEntry).
+const tr = (event, api, id = null, state = 'ok') => ({ event, api, id, state, at: new Date().toISOString() });
+const PROP = (k) => `Jira REST · PUT /rest/api/3/issue/${k}/properties/starmap`;
+const RT = 'Forge Realtime · publishGlobal starmap-events';
+let twgReads = 0;
 const batches = new Map();
 let lastBatch = null;
 let seedStatus = { state: 'idle', step: '', done: 0, total: 0 };
+if (/[?&]demo\b/.test(flags) && !empty && !real) {
+  seedStatus = { state: 'done', step: 'Done', done: 64, total: 64, projectKey: 'MOB' };
+  config = { projectKeys: ['MOB'], atlassianGoals: 'linked' };
+}
 const listeners = new Set();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bump = 0;
@@ -320,7 +330,19 @@ const handlers = {
     const strip = (arr) => arr.map(({ description, ...rest }) => rest);
     const sc = scoped();
     const data = { goals: sc.data.goals, epics: strip(sc.data.epics), issues: strip(sc.data.issues), requests: strip(state.data.requests), twg: sc.twg };
-    return { analysis, data, goals: sc.data.goals, history, config: { ...config }, seed: seedStatus, siteUrl: '' };
+    const twg = { ...sc.twg, source: sc.twg.mode === 'none' ? 'hidden' : !sc.twg.available ? 'unavailable' : twgReads++ ? 'cached' : 'live' };
+    data.twg = twg;
+    const items = sc.data.epics.length + sc.data.issues.length;
+    const trace = [
+      tr(`Loaded ${items} work items and ${state.data.requests.length} customer requests`, 'Jira REST · POST /rest/api/3/search/jql', config.projectKeys?.join(', ') || 'all projects'),
+      tr(
+        { live: `Read ${twg.count} Atlassian goals live from Teamwork Graph`, cached: `Used ${twg.count} Atlassian goals from the last Teamwork Graph read (cached)`, hidden: 'Skipped Atlassian goals (hidden in the current scope)', unavailable: `Teamwork Graph unavailable: ${twg.reason}` }[twg.source],
+        'Teamwork Graph · atlassianUserGoalsAndProjects',
+        `${twg.count} goals · ${twg.source}`,
+        twg.source === 'unavailable' ? 'failed' : twg.source === 'hidden' ? 'skipped' : 'ok',
+      ),
+    ];
+    return { analysis, data, goals: sc.data.goals, history, config: { ...config }, seed: seedStatus, siteUrl: '', trace };
   },
   async getConfig() {
     await wait(120);
@@ -345,7 +367,11 @@ const handlers = {
     batches.set(batchId, items);
     lastBatch = batchId;
     const after = snapshot();
+    if (!targets.length) return { batchId: null, applied: [], failed: [], scoreBefore: before.score, scoreAfter: before.score, trace: [tr('Heal found nothing confident enough to link', 'Starmap engine', null, 'skipped')] };
+    const trace = targets.map((t) => tr(`Linked ${t.key} to ${t.suggestion.goalName}`, PROP(t.key), t.key));
+    trace.push(tr(`Saved Undo batch for ${targets.length} links`, `Forge KVS · heal:${batchId}`, batchId), tr(`Told every open map about the heal (alignment ${before.score}% to ${after.score}%)`, RT, batchId));
     return {
+      trace,
       batchId,
       applied: targets.map((s) => ({ key: s.key, goalId: s.suggestion.goalId, goalName: s.suggestion.goalName, confidence: s.suggestion.confidence, reasons: s.suggestion.reasons })),
       scoreBefore: before.score,
@@ -362,19 +388,21 @@ const handlers = {
       delete it.linkedBy;
     }
     batches.delete(id);
-    return { restored: items.length };
+    return { restored: items.length, trace: [...items.map((r) => tr(`Undid the link on ${r.key}`, PROP(r.key), r.key)), tr(`Told every open map about the undo (${items.length} restored)`, RT, id)] };
   },
   async answerQuestion({ key, goalId, accept }) {
     await wait(250);
     const it = allItems().find((x) => x.key === key);
     if (accept && it) Object.assign(it, { goalIds: [goalId], linkedBy: 'human' });
     if (!accept) state.suggestions.set(key, { ...state.suggestions.get(key), action: 'none' });
-    return { ok: true };
+    const g = state.data.goals.find((x) => x.id === goalId);
+    return { ok: true, trace: [tr(accept ? `Linked ${key} to ${g?.name} (confirmed by a person)` : `Recorded "no" for ${key}`, PROP(key), key), tr('Told every open map about the answer', RT, key)] };
   },
   async linkItem({ key, goalId }) {
     const it = allItems().find((x) => x.key === key);
     if (it) it.goalIds = [...new Set([...(it.goalIds || []), goalId])];
-    return { ok: true };
+    const g = state.data.goals.find((x) => x.id === goalId);
+    return { ok: true, trace: [tr(`Linked ${key} to ${g?.name}`, PROP(key), key), tr('Told every open map about the link', RT, key)] };
   },
   async unlinkItem({ key, goalId }) {
     await wait(200);
@@ -383,7 +411,7 @@ const handlers = {
       it.goalIds = (it.goalIds || []).filter((g) => g !== goalId);
       delete it.linkedBy;
     }
-    return { ok: true };
+    return { ok: true, trace: [tr(`Unlinked ${key} from its goal`, PROP(key), key), tr('Told every open map about the unlink', RT, key)] };
   },
   async rescueGoal({ goalId }) {
     await wait(800);
@@ -413,7 +441,15 @@ const handlers = {
     await wait(700);
     const k = `${projectKey || 'IS'}-${200 + ++bump}`;
     state.data.epics.push({ key: k, summary: suggestion.title, description: '', goalIds: [goalId], status: 'To Do', updated: new Date().toISOString() });
-    return { key: k };
+    const g = state.data.goals.find((x) => x.id === goalId);
+    return {
+      key: k,
+      trace: [
+        tr(`Created epic ${k} "${suggestion.title}" in ${projectKey || 'IS'}`, 'Jira REST · POST /rest/api/3/issue', k),
+        tr(`Linked ${k} to ${g?.name}`, PROP(k), k),
+        tr('Told every open map about the new epic', RT, k),
+      ],
+    };
   },
   async whatIf({ dropGoalId }) {
     await wait(400);
@@ -446,6 +482,7 @@ const handlers = {
   async listProjects() {
     await wait(250);
     if (real) return REAL_PROJECTS;
+    if (/[?&]oneproj\b/.test(flags)) return [{ key: 'SHOP', name: 'Lumen Shop', type: 'software' }, { key: 'HELP', name: 'Customer Help Desk', type: 'service_desk' }];
     return [
       { key: 'MOB', name: 'Mobile App', type: 'software' },
       { key: 'PLAT', name: 'Platform', type: 'software' },
@@ -454,8 +491,8 @@ const handlers = {
   },
   async seedDemo({ projectKey, force = false }) {
     await wait(300);
-    if (seedStatus.state === 'running') return { started: false, status: seedStatus };
-    if (seedStatus.state === 'done' && seedStatus.projectKey === projectKey && !force) return { started: false, alreadySeeded: true, status: seedStatus };
+    if (seedStatus.state === 'running') return { started: false, status: seedStatus, trace: [tr('Demo data is already loading', 'Forge KVS · seed:status', projectKey, 'skipped')] };
+    if (seedStatus.state === 'done' && seedStatus.projectKey === projectKey && !force) return { started: false, alreadySeeded: true, status: seedStatus, trace: [tr(`Demo data is already loaded in ${projectKey}`, 'Forge KVS · seed:status', projectKey, 'skipped')] };
     const failing = /[?&]seedfail\b/.test(flags) && !force && seedStatus.state !== 'error';
     const steps = ['Creating goals', 'Creating epics', 'Creating issues', 'Creating customer requests', 'Linking the first stars'];
     const total = 64;
@@ -478,7 +515,7 @@ const handlers = {
       seedStatus = { state: 'done', step: 'Done', done: total, total, projectKey };
       emit({ type: 'seed', ...seedStatus });
     })();
-    return { started: true };
+    return { started: true, trace: [tr(`Queued the demo data job for ${projectKey}`, 'Forge Events · Queue seed-queue', projectKey)] };
   },
   async seedStatus() {
     return seedStatus;
@@ -509,7 +546,7 @@ export function mockLiveStar() {
   // Like the trigger: every automatic link is stored as a one-item batch so it can be undone.
   const batchId = `b${++bump}`;
   batches.set(batchId, [{ key: k, prevGoalIds: [], newGoalIds: ['g-support'] }]);
-  emit({ type: 'star', key: k, summary, goalId: 'g-support', goalName: 'Reduce support load', confidence: 0.87, action: 'auto', reasons: ['Shares "refund", "support", "tickets" with this goal'], batchId, via: 'direct' });
+  emit({ type: 'star', trigger: 'avi:jira:created:issue', key: k, summary, goalId: 'g-support', goalName: 'Reduce support load', confidence: 0.87, action: 'auto', reasons: ['Shares "refund", "support", "tickets" with this goal'], batchId, via: 'direct' });
 }
 
 if (typeof window !== 'undefined') {

@@ -20,6 +20,47 @@ const bridge = () => bridgePromise;
 let mockPromise = null;
 const mock = () => (mockPromise ||= import('./mock.js'));
 
+// ---------- evidence log bus ----------
+// Resolvers return a small `trace` array ({ event, api, id, state, at }) next to their
+// usual fields. Every call() hands it to whoever listens (the Activity panel), and a
+// call that fails logs itself, so the log also shows what did NOT work.
+const traceListeners = new Set();
+export function onTrace(fn) {
+  traceListeners.add(fn);
+  return () => traceListeners.delete(fn);
+}
+export function emitTrace(entries) {
+  const list = (Array.isArray(entries) ? entries : [entries]).filter((e) => e && e.event);
+  if (list.length) for (const fn of traceListeners) fn(list);
+}
+
+// The Atlassian API each resolver drives, for failure entries the backend could not send.
+const FAIL_API = {
+  getStarmap: 'Jira REST · POST /rest/api/3/search/jql',
+  heal: 'Jira REST · PUT /rest/api/3/issue/{key}/properties/starmap',
+  undoHeal: 'Jira REST · PUT /rest/api/3/issue/{key}/properties/starmap',
+  answerQuestion: 'Jira REST · PUT /rest/api/3/issue/{key}/properties/starmap',
+  linkItem: 'Jira REST · PUT /rest/api/3/issue/{key}/properties/starmap',
+  unlinkItem: 'Jira REST · PUT /rest/api/3/issue/{key}/properties/starmap',
+  createSuggestedEpic: 'Jira REST · POST /rest/api/3/issue',
+  seedDemo: 'Forge Events · Queue seed-queue',
+};
+const FAIL_EVENT = {
+  getStarmap: 'Could not load the map',
+  heal: 'Heal failed',
+  undoHeal: 'Undo failed',
+  answerQuestion: 'Could not save the answer',
+  linkItem: 'Could not link',
+  unlinkItem: 'Could not unlink',
+  createSuggestedEpic: 'Could not create the epic',
+  seedDemo: 'Could not start the demo data job',
+};
+function traceFailure(name, payload, message) {
+  if (!FAIL_API[name]) return;
+  const id = payload?.key || payload?.projectKey || payload?.batchId || payload?.goalId || null;
+  emitTrace({ event: `${FAIL_EVENT[name]}: ${message}`, api: FAIL_API[name], id, state: 'failed', at: new Date().toISOString() });
+}
+
 export async function call(name, payload = {}) {
   let res;
   try {
@@ -31,9 +72,15 @@ export async function call(name, payload = {}) {
       res = await mockInvoke(name, payload);
     }
   } catch (e) {
-    throw new ApiError(e?.message || `Could not reach Starmap (${name}).`);
+    const msg = e?.message || `Could not reach Starmap (${name}).`;
+    traceFailure(name, payload, msg);
+    throw new ApiError(msg);
   }
-  if (res && typeof res === 'object' && res.error) throw new ApiError(res.error.message || 'Something went wrong.');
+  if (res && typeof res === 'object' && res.error) {
+    traceFailure(name, payload, res.error.message || 'Something went wrong.');
+    throw new ApiError(res.error.message || 'Something went wrong.');
+  }
+  if (res && typeof res === 'object' && Array.isArray(res.trace)) emitTrace(res.trace);
   return res;
 }
 

@@ -48,7 +48,28 @@ Assume ten teams build "goals on a graph". What Starmap shows that they won't:
 - Tests: 45 of 45 passing (`npm test`).
 
 ## Results (engine evaluation)
-_To be filled from `eval/results/` by `npm run eval`. Never write a number here that did not come from a run._
+From `npm run eval`, run on 22 Dec 2026. The raw results are in `eval/results/`.
+- The team wrote every case. They are synthetic Jira items scored against 7 goals.
+- The fresh set was written blind, before any run, and not edited afterwards.
+
+**Headline: fresh set, 26 cases (18 should link, 8 should link to nothing)**
+
+| | Starmap engine | Keyword-overlap baseline |
+|---|---|---|
+| Automatic links | 8 (7 right, **1 wrong**) | 23 (9 right, **14 wrong**) |
+| Wrong links on items that serve no goal | **0 of 8** | 7 of 8 |
+| Asked a person instead of guessing | 11 | never asks |
+| Missed (left alone, but it had a goal) | 3 | 2 |
+| Automatic or asked, pointing at the right goal | 12 of 19 | 9 of 23 |
+
+**Dev set, 42 cases** (used while building, so it flatters the engine): 15 of 16 automatic links were right. The baseline got 19 of 37 right.
+
+**Say plainly:** the engine links less often and asks more. That trade is deliberate, because a wrong automatic link costs more trust than a question.
+
+**Known failures on the fresh set:**
+- F11: "same day" auto-linked a leaver-account task to the shipping goal.
+- Three paraphrases with no shared words were missed.
+- Four "no goal" items were asked about rather than left alone.
 
 ## Verified live on a real Jira site (22 Dec 2026, development environment)
 Heal (60 to 89), Rescue to Create epic to the goal lighting up, a new issue auto-linked within about 5 seconds with a toast, a close call held back as a question, the issue panel, the Rovo agent answering on real data, and 17 real Atlassian Goals loaded through Teamwork Graph.
