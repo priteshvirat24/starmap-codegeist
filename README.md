@@ -72,14 +72,15 @@ Goal and OKR apps show the goals people remember to link.
 
 ```mermaid
 flowchart LR
-  TWG["Teamwork Graph<br/>Atlassian Goals"] --> SVC
-  JIRA["Jira REST<br/>epics and issues"] --> SVC
-  TRG["Forge trigger<br/>issue created/updated"] --> SVC
-  SVC["Starmap service<br/>Forge functions"] --> ENG["Engine<br/>TF-IDF + sibling votes"]
-  ENG -->|confident| LINK["Link + reason<br/>Jira issue property"]
-  ENG -->|close call| ASK["Question<br/>for a person"]
-  ENG -->|no fit| LEAVE["Left alone"]
-  LINK --> RT["Forge Realtime"] --> UI["Map, issue panel,<br/>Rovo agent and MCP"]
+  TWG["Teamwork Graph: goals"] --> SVC["Starmap service"]
+  JIRA["Jira REST: epics and issues"] --> SVC
+  TRG["Forge trigger: issue created"] --> SVC
+  SVC --> ENG["Engine: TF-IDF and sibling votes"]
+  ENG -- confident --> LINK["Link with a reason"]
+  ENG -- "close call" --> ASK["Ask a person"]
+  ENG -- "no fit" --> LEAVE["Leave alone"]
+  LINK --> RT["Forge Realtime"]
+  RT --> UI["Map, issue panel, Rovo and MCP"]
 ```
 
 - The engine ([`src/engine/`](src/engine/)) is plain JavaScript. It combines TF-IDF text similarity with "sibling votes": what the item's epic and neighbours already serve.
