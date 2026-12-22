@@ -132,7 +132,7 @@ export default function GoalPanel({
               <Icon name="star" /> Rescue this goal
             </button>
           )}
-          <RescueCards goal={goal} rescue={rescue} loading={rescueLoading} onCreated={onCreated} onError={onError} />
+          <RescueCards goal={goal} rescue={rescue} loading={rescueLoading} onCreated={onCreated} onError={onError} preferredKeys={items.map((it) => String(it.key).split('-')[0])} />
         </div>
       )}
 

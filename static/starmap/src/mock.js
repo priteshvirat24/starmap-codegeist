@@ -4,8 +4,13 @@
 // URL flags: ?real mimics a live site (17 Atlassian goals from Teamwork Graph, ~90 unlinked items),
 // ?twgdown makes Teamwork Graph unavailable, ?empty starts from the empty state, ?fail makes getStarmap error, ?seedfail makes the first seed fail, ?nolive skips the live star, ?noitems keeps the goals but no work,
 // ?demo starts as if the demo data was already loaded into MOB ("Sample data" label), ?oneproj lists a single software project.
+// ?lumen runs the real engine (src/engine) over the Lumen demo universe (src/data/demoUniverse.js), the same data the
+// seeder loads into a live site, so the local preview shows the same numbers as a seeded site.
 
 import { recompute, isActiveStatus } from './model.js';
+import { analyze } from '../../../src/engine/align.js';
+import { rescueDarkGoal } from '../../../src/engine/suggest.js';
+import { DEMO, DEMO_HISTORY, DEMO_NOW } from '../../../src/data/demoUniverse.js';
 
 let seed = 7;
 const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
@@ -267,11 +272,12 @@ const flags = typeof location !== 'undefined' ? location.search : '';
 const empty = /[?&]empty\b/.test(flags);
 const real = /[?&]real\b/.test(flags);
 const twgDown = /[?&]twgdown\b/.test(flags);
-let state = real ? buildReal() : build();
+const lumen = /[?&]lumen\b/.test(flags) && !real;
+let state = real ? buildReal() : lumen ? { data: structuredClone(DEMO), suggestions: new Map() } : build();
 if (empty) state.data = { goals: [], epics: [], issues: [], requests: [] };
 // ?noitems: goals exist but no work is in scope yet (a fresh scope on a real site).
 if (/[?&]noitems\b/.test(flags)) state.data = { ...state.data, epics: [], issues: [] };
-let history = empty || real ? [] : buildHistory();
+let history = empty || real ? [] : lumen ? structuredClone(DEMO_HISTORY) : buildHistory();
 // Atlassian goals (Teamwork Graph) live outside our data, like the real backend.
 const atlassianGoals = real ? state.atlassian : [];
 let config = { projectKeys: null, atlassianGoals: 'all' };
@@ -280,7 +286,7 @@ let config = { projectKeys: null, atlassianGoals: 'all' };
 function scoped() {
   const keys = config.projectKeys;
   // Demo items (IS-*) stand in for whatever project the demo was seeded into.
-  const inScope = (k) => !keys || keys.includes(k.split('-')[0]) || k.startsWith('IS-');
+  const inScope = (k) => !keys || keys.includes(k.split('-')[0]) || k.startsWith('IS-') || (lumen && k.startsWith('EP-'));
   const epics = state.data.epics.filter((e) => inScope(e.key));
   const issues = state.data.issues.filter((i) => inScope(i.key));
   const linked = new Set([...epics, ...issues].flatMap((x) => x.goalIds || []));
@@ -304,16 +310,31 @@ const batches = new Map();
 let lastBatch = null;
 let seedStatus = { state: 'idle', step: '', done: 0, total: 0 };
 if (/[?&]demo\b/.test(flags) && !empty && !real) {
-  seedStatus = { state: 'done', step: 'Done', done: 64, total: 64, projectKey: 'MOB' };
-  config = { projectKeys: ['MOB'], atlassianGoals: 'linked' };
+  const pk = lumen ? 'SHOP' : 'MOB';
+  seedStatus = { state: 'done', step: 'Done', done: 64, total: 64, projectKey: pk };
+  config = { projectKeys: [pk], atlassianGoals: 'linked' };
 }
 const listeners = new Set();
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let bump = 0;
 const allItems = () => [...state.data.epics, ...state.data.issues];
 
+// Lumen mode: the real engine, decorated like service.computeUiAnalysis, with rejected goals respected.
+function analyzeLumen(data) {
+  const a = analyze(data, { now: DEMO_NOW });
+  const byKey = new Map([...data.epics, ...data.issues].map((x) => [x.key, x]));
+  const items = a.items.map((it) => {
+    const src = byKey.get(it.key);
+    const no = src?.rejectedGoalIds || [];
+    if (it.suggestion?.goalId && no.includes(it.suggestion.goalId)) it = { ...it, suggestion: { ...it.suggestion, action: 'none' } };
+    return { ...it, linkedBy: src?.linkedBy || null, linkConfidence: src?.linkConfidence ?? null, linkReasons: src?.linkReasons || [], confidence: src?.linkConfidence ?? null, reasons: src?.linkReasons || [] };
+  });
+  const { goalById, ...rest } = a;
+  return recompute({ ...rest, items });
+}
+
 function snapshot() {
-  const analysis = analyzeMock(scoped().data, state.suggestions);
+  const analysis = lumen ? analyzeLumen(scoped().data) : analyzeMock(scoped().data, state.suggestions);
   if (history.length) history[history.length - 1] = { ...history[history.length - 1], score: analysis.score, goals: Object.fromEntries(analysis.goals.map((g) => [g.id, g.state])) };
   return analysis;
 }
@@ -395,6 +416,7 @@ const handlers = {
     const it = allItems().find((x) => x.key === key);
     if (accept && it) Object.assign(it, { goalIds: [goalId], linkedBy: 'human' });
     if (!accept) state.suggestions.set(key, { ...state.suggestions.get(key), action: 'none' });
+    if (!accept && it && lumen) it.rejectedGoalIds = [...(it.rejectedGoalIds || []), goalId];
     const g = state.data.goals.find((x) => x.id === goalId);
     return { ok: true, trace: [tr(accept ? `Linked ${key} to ${g?.name} (confirmed by a person)` : `Recorded "no" for ${key}`, PROP(key), key), tr('Told every open map about the answer', RT, key)] };
   },
@@ -416,6 +438,7 @@ const handlers = {
   async rescueGoal({ goalId }) {
     await wait(800);
     const goal = state.data.goals.find((g) => g.id === goalId);
+    if (lumen) return rescueDarkGoal(goal, state.data);
     const byTopic = (t) => state.data.requests.filter((r) => r.topic === t);
     const orgs = (reqs) => {
       const m = new Map();
@@ -482,6 +505,7 @@ const handlers = {
   async listProjects() {
     await wait(250);
     if (real) return REAL_PROJECTS;
+    if (lumen) return [{ key: 'SHOP', name: 'Lumen Shop', type: 'software' }, { key: 'HELP', name: 'Lumen Help Desk', type: 'service_desk' }];
     if (/[?&]oneproj\b/.test(flags)) return [{ key: 'SHOP', name: 'Lumen Shop', type: 'software' }, { key: 'HELP', name: 'Customer Help Desk', type: 'service_desk' }];
     return [
       { key: 'MOB', name: 'Mobile App', type: 'software' },
@@ -539,6 +563,7 @@ export function mockSubscribe(channel, cb) {
 
 // Fire a "live star" (a new Jira issue the trigger auto-linked).
 export function mockLiveStar() {
+  if (lumen) return lumenLiveStar();
   const k = 'RQ-88';
   if (allItems().some((x) => x.key === k)) return;
   const summary = 'Customers ask why refunds take 10 days';
@@ -547,6 +572,21 @@ export function mockLiveStar() {
   const batchId = `b${++bump}`;
   batches.set(batchId, [{ key: k, prevGoalIds: [], newGoalIds: ['g-support'] }]);
   emit({ type: 'star', trigger: 'avi:jira:created:issue', key: k, summary, goalId: 'g-support', goalName: 'Reduce support load', confidence: 0.87, action: 'auto', reasons: ['Shares "refund", "support", "tickets" with this goal'], batchId, via: 'direct' });
+}
+
+// Lumen mode: the issue a judge creates on a live site, scored by the real engine.
+function lumenLiveStar(summary = 'Page on-call when platform uptime drops below 99.95%') {
+  const k = 'IS-102';
+  if (allItems().some((x) => x.key === k)) return;
+  const issue = { key: k, summary, description: '', epicKey: null, goalIds: [], status: 'To Do', assignee: 'Rosa Jimenez', updated: DEMO_NOW };
+  state.data.issues.push(issue);
+  const s = analyze(scoped().data, { now: DEMO_NOW }).items.find((x) => x.key === k)?.suggestion;
+  const base = { type: 'star', trigger: 'avi:jira:created:issue', key: k, summary, goalId: s?.goalId || null, goalName: s?.goalName || null, confidence: s?.confidence || 0, reasons: s?.reasons || [], via: 'direct' };
+  if (!s || s.action !== 'auto') return emit({ ...base, action: s?.action || 'none' });
+  Object.assign(issue, { goalIds: [s.goalId], linkedBy: 'auto', linkConfidence: s.confidence, linkReasons: s.reasons });
+  const batchId = `b${++bump}`;
+  batches.set(batchId, [{ key: k, prevGoalIds: [], newGoalIds: [s.goalId] }]);
+  emit({ ...base, action: 'auto', batchId });
 }
 
 if (typeof window !== 'undefined') {

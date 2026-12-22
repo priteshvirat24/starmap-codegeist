@@ -133,7 +133,7 @@ function suggestionRow(s) {
   };
 }
 
-const STATE_WORDS = { lit: 'on track (active work)', atRisk: 'at risk (stalled or flagged)', dark: 'dark (no active work)' };
+const STATE_WORDS = { lit: 'on track (active work)', atRisk: 'at risk (stalled or flagged)', dark: 'no work (no active work serves it)' };
 
 // ---------------------------------------------------------------------------
 // 1. getAlignment — "How aligned is our work with our goals?"
@@ -181,7 +181,7 @@ export async function getAlignment(payload = {}, context) {
       howToFix: [
         analysis.autoFixes.length ? `Run "heal alignment" to link ${analysis.autoFixes.length} items Starmap is confident about (every link is explained and can be undone).` : null,
         analysis.questions.length ? `${analysis.questions.length} items need a human pick: open them in Jira and use the "Why this matters" panel.` : null,
-        analysis.darkGoals.length ? `Ask "suggest features for <goal>" to rescue dark goals: ${analysis.darkGoals.map((g) => g.name).join(', ')}.` : null,
+        analysis.darkGoals.length ? `Ask "suggest features for <goal>" to rescue goals with no work: ${analysis.darkGoals.map((g) => g.name).join(', ')}.` : null,
       ].filter(Boolean),
       dataScope: { goals: data.goals.length, epics: data.epics.length, issues: data.issues.length, customerRequests: (data.requests || []).length },
     };

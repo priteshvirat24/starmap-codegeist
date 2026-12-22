@@ -3,7 +3,17 @@ import { call } from './api.js';
 
 let projectsCache = null;
 
-function Card({ s, goal, onCreated, onError }) {
+// Default the project picker to where this goal's past work lives (most common key prefix),
+// falling back to the first software project. Keeps a rescued epic next to its related work.
+function pickDefault(projects, preferredKeys = []) {
+  const counts = new Map();
+  for (const k of preferredKeys) counts.set(k, (counts.get(k) || 0) + 1);
+  const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  const hit = ranked.find((k) => projects.some((p) => p.key === k));
+  return hit || projects[0]?.key || '';
+}
+
+function Card({ s, goal, onCreated, onError, preferredKeys }) {
   const [step, setStep] = useState('idle'); // idle | pick | creating
   const [projects, setProjects] = useState(projectsCache || []);
   const [projectKey, setProjectKey] = useState('');
@@ -16,13 +26,13 @@ function Card({ s, goal, onCreated, onError }) {
         const sorted = [...(list || [])].sort((a, b) => (a.type === 'software' ? 0 : 1) - (b.type === 'software' ? 0 : 1));
         projectsCache = sorted;
         setProjects(sorted);
-        setProjectKey(sorted[0]?.key || '');
+        setProjectKey(pickDefault(sorted, preferredKeys));
       } catch (e) {
         onError(e, startCreate);
         setStep('idle');
       }
     } else {
-      setProjectKey(projectsCache[0]?.key || '');
+      setProjectKey(pickDefault(projectsCache, preferredKeys));
     }
   }
 
@@ -114,7 +124,7 @@ export function initials(name = '') {
     .join('');
 }
 
-export default function RescueCards({ goal, rescue, loading, onCreated, onError }) {
+export default function RescueCards({ goal, rescue, loading, onCreated, onError, preferredKeys }) {
   if (loading) {
     return (
       <div className="sm-rescue-loading" role="status">
@@ -131,7 +141,7 @@ export default function RescueCards({ goal, rescue, loading, onCreated, onError 
       <h3 className="sm-section-title">Suggested features, backed by evidence</h3>
       <ul className="sm-rescue-list">
         {rescue.suggestions.map((s) => (
-          <Card key={s.title} s={s} goal={goal} onCreated={onCreated} onError={onError} />
+          <Card key={s.title} s={s} goal={goal} onCreated={onCreated} onError={onError} preferredKeys={preferredKeys} />
         ))}
       </ul>
     </section>
