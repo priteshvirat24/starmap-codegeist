@@ -5,7 +5,7 @@ heals missing links itself, and rescues goals with no work by suggesting evidenc
 Tagline: "Every task, mapped to why it matters."
 
 App id: ari:cloud:ecosystem::app/24304449-cbd2-4c18-9fc1-48546379188c. Runtime nodejs26.x.
-Dev site: https://one-atlas-y6n8e.atlassian.net (Jira, JSM, Confluence, Rovo).
+Dev site: https://your-site.atlassian.net (Jira, JSM, Confluence, Rovo).
 Root: this folder. Node 22 locally; engine/tests are plain ESM `.js` (Node auto-detects ESM; do not add "type":"module").
 
 ## File ownership (one writer per file; do not edit files you don't own)

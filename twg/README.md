@@ -36,7 +36,7 @@ not an error**. Scope changes take about a minute to apply.
 ## 2. Validate in the Query Builder (browser, you)
 
 1. Open https://teamwork-graph.atlassian.com/query-builder signed in as a site
-   user who can see some goals. Pick the site `one-atlas-y6n8e.atlassian.net`
+   user who can see some goals. Pick the site `your-site.atlassian.net`
    in the right-hand panel.
 2. Paste `queries/starmap_goals.cypher`, run it, check goals come back.
 3. Paste `queries/starmap_goalWork.cypher`, run it, check rows of `goal` +
@@ -52,7 +52,7 @@ queries** -> submit for the app `ari:cloud:ecosystem::app/24304449-cbd2-4c18-9fc
 Name them `starmap_goals` and `starmap_goalWork`.
 
 REST alternative, from the browser DevTools console on
-`https://one-atlas-y6n8e.atlassian.net` (logged-in session; API tokens are
+`https://your-site.atlassian.net` (logged-in session; API tokens are
 reported not to work):
 
 ```js
