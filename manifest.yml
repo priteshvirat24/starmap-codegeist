@@ -1,0 +1,219 @@
+# Starmap: every task, mapped to why it matters.
+# Syntax checked against developer.atlassian.com manifest reference on 2026-12-22.
+modules:
+  # Hero screen: the star map (Custom UI, bundled; no external egress).
+  jira:globalPage:
+    - key: starmap-page
+      resource: starmap
+      resolver:
+        function: resolver
+      title: Starmap
+      layout: blank
+
+  # "Why this matters" panel on every work item (UI Kit).
+  jira:issuePanel:
+    - key: starmap-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Why this matters
+      icon: resource:starmap;star.svg
+
+  # Live new star: link fresh work the moment it is created or edited.
+  trigger:
+    - key: starmap-issue-events
+      function: on-issue-event
+      events:
+        - avi:jira:created:issue
+        - avi:jira:updated:issue
+      filter:
+        ignoreSelf: true
+
+  # Daily alignment snapshot for the time-lapse.
+  scheduledTrigger:
+    - key: starmap-daily
+      function: daily-snapshot
+      interval: day
+
+  # Long-running "Load demo universe" job.
+  consumer:
+    - key: starmap-seed-consumer
+      queue: seed-queue
+      function: seed-consumer
+
+  rovo:agent:
+    - key: starmap-agent
+      name: Starmap
+      description: Shows how your Jira work maps to company goals, heals missing links, and rescues goals nobody is working on.
+      prompt: resource:rovo;prompt.md
+      conversationStarters:
+        - How aligned is our work with our goals?
+        - Which goals have no one working on them?
+        - Does this work item serve a goal?
+        - Suggest features for our neglected goal
+      actions:
+        - get-alignment
+        - check-goal-fit
+        - find-dark-goals
+        - suggest-features
+        - explain-issue
+        - heal-alignment
+      skills:
+        - starmap-goal-fit
+
+  action:
+    - key: get-alignment
+      name: Get goal alignment
+      function: rovo-get-alignment
+      actionVerb: GET
+      description: Returns the alignment score, the state of every goal (lit, at risk, dark) and the top work items not linked to any goal, with suggested goals and reasons.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: false
+          description: Optional Jira project key to focus on.
+    - key: check-goal-fit
+      name: Check goal fit
+      function: rovo-check-goal-fit
+      actionVerb: GET
+      description: For one Jira work item, or for planned work described in words, returns the company goal it serves (directly or through its epic), or the best suggested goal with confidence and reasons. Give either issueKey or summary.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: The Jira work item key, for example SCRUM-12.
+        summary:
+          title: Planned work summary
+          type: string
+          required: false
+          description: A short description of work that is not in Jira yet, to check before creating it.
+        description:
+          title: Planned work details
+          type: string
+          required: false
+          description: Optional longer description of the planned work.
+    - key: find-dark-goals
+      name: Find dark goals
+      function: rovo-find-dark-goals
+      actionVerb: GET
+      description: Lists goals that have no active work (dark) or whose work has gone stale (at risk), with counts and last activity.
+      inputs:
+        includeAtRisk:
+          title: Include at-risk goals
+          type: boolean
+          required: false
+          description: Also return goals whose work has gone stale.
+    - key: suggest-features
+      name: Suggest features for a goal
+      function: rovo-suggest-features
+      actionVerb: GET
+      description: Suggests 2-3 features that would move a goal forward, each backed by customer requests (count and top organisations), a similar past epic and its outcome, and a suggested owner.
+      inputs:
+        goal:
+          title: Goal name or id
+          type: string
+          required: true
+          description: The goal's name (or part of it) or its Starmap id.
+    - key: explain-issue
+      name: Explain why a work item matters
+      function: rovo-explain-issue
+      actionVerb: GET
+      description: Explains the chain from a work item through its epic to the goal it serves, the goal's progress, and how many customer requests are waiting.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira work item key.
+    - key: heal-alignment
+      name: Heal alignment
+      function: rovo-heal-alignment
+      actionVerb: UPDATE
+      description: Links every work item that Starmap can confidently match to a goal. Each link records its reasons and can be undone. Ask the user before running this.
+      inputs:
+        confirm:
+          title: User confirmed
+          type: boolean
+          required: true
+          description: Must be true; only set it after the user agreed to apply the links.
+
+  rovo:mcp:
+    - key: starmap-mcp
+      name: Starmap
+      tools:
+        - get-alignment
+        - check-goal-fit
+        - find-dark-goals
+        - suggest-features
+        - explain-issue
+        - heal-alignment
+
+  rovo:skill:
+    - key: starmap-goal-fit
+      source:
+        dir: skills/starmap-goal-fit
+      dependencies:
+        tools:
+          - check-goal-fit
+          - get-alignment
+          - suggest-features
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: on-issue-event
+      handler: index.onIssueEvent
+    - key: daily-snapshot
+      handler: index.dailySnapshot
+      timeoutSeconds: 300
+    - key: seed-consumer
+      handler: consumer.handler
+      timeoutSeconds: 900
+    - key: rovo-get-alignment
+      handler: index.getAlignment
+    - key: rovo-check-goal-fit
+      handler: index.checkGoalFit
+    - key: rovo-find-dark-goals
+      handler: index.findDarkGoals
+    - key: rovo-suggest-features
+      handler: index.suggestFeatures
+    - key: rovo-explain-issue
+      handler: index.explainIssue
+    - key: rovo-heal-alignment
+      handler: index.healAlignment
+
+resources:
+  - key: starmap
+    path: static/starmap/build
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: rovo
+    path: rovo
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - read:graph:goal:atlassian
+    - read:graph:goal-update:atlassian
+    - read:graph:issue:jira
+    - read:graph:user:atlassian
+  content:
+    styles:
+      - "unsafe-inline"
+
+app:
+  runtime:
+    name: nodejs26.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/24304449-cbd2-4c18-9fc1-48546379188c
+  rovo:
+    tag: starmap
+    description: Map every Jira work item to the company goal it serves.
+    keywords: [goals, okr, alignment, strategy]
