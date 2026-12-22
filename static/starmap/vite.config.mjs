@@ -23,5 +23,6 @@ export default defineConfig({
     modulePreload: false,
     chunkSizeWarningLimit: 600,
   },
-  server: { port: 5173 },
+  // The ?lumen preview imports the engine and demo data from the app's src/ (two levels up).
+  server: { port: 5173, fs: { allow: ['../..'] } },
 });

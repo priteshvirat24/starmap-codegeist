@@ -1,0 +1,21 @@
+[
+ {"id":"b01_hook","text":"[warm] Monday morning. Maya's CEO asks her one question. Who is working on the support goal?"},
+ {"id":"b02_turn","text":"She opens Jira. A hundred and forty open issues. Not one is linked to a goal. [quietly] The honest answer is nobody. For five weeks."},
+ {"id":"b03_contrast","text":"Goal apps show the goals people remember to link. Starmap links the work itself, explains every link, and shows which goals nobody is working on."},
+ {"id":"b04_map","text":"This is Starmap, inside Jira. Alignment: sixty percent. Twenty items serve no goal, and one goal has no work at all."},
+ {"id":"b05_heal","text":"She clicks Heal links. Starmap scores every unlinked item against every goal. Fourteen it is sure about, so it links them. Sixty percent, to eighty-nine."},
+ {"id":"b06_why","text":"Each link says why: the words it shares with the goal, and what its siblings already serve. One Undo reverses the whole batch."},
+ {"id":"b07_questions","text":"Three are close calls. So it asks her, instead of guessing."},
+ {"id":"b08_live89","text":"And this is our live Jira site. Same data, same result: eighty-nine percent, written to each issue."},
+ {"id":"b09_rovo","text":"But one goal still has no work. Ask the Starmap agent in Rovo, and it names it: Reduce support load."},
+ {"id":"b10_rescue","text":"So she clicks Rescue. The same matching runs over customer requests and past epics. Top idea: refund status. Eleven requests, from named customers. A similar past epic, and what it achieved. A suggested owner."},
+ {"id":"b11_create","text":"[confident] Create epic. The goal is on track again."},
+ {"id":"b12_trigger","text":"New work links itself. A teammate creates an issue. A Forge trigger scores it and writes the link. Forge Realtime pushes it to every open map. On the live site: platform uptime, ninety-one percent, with Undo."},
+ {"id":"b13_activity","text":"Every step is on the record. The Activity log lists each Atlassian call: the trigger, each issue property written, the Realtime push, the Teamwork Graph read. Real keys."},
+ {"id":"b14_normal","text":"Work that is already linked is left alone. Done work is never auto-linked. Inside any issue, a panel shows the goal it serves. And a time-lapse shows the week alignment slipped."},
+ {"id":"b15_arch","text":"Goals come from Teamwork Graph, plus goals made in the app. Links live on the Jira issue itself. The same engine is a Rovo agent, and MCP tools."},
+ {"id":"b16_insight","text":"[thoughtful] Teamwork Graph was built to show what is connected. We use it to find what is not."},
+ {"id":"b17_eval","text":"Does it link the right things? We wrote twenty-six synthetic cases, blind, before any run. Starmap made eight automatic links. One was wrong. A keyword baseline made twenty-three. Fourteen were wrong."},
+ {"id":"b18_limit","text":"The matching is lexical: shared words, not meaning. It missed three paraphrases. That is why close calls go to a person."},
+ {"id":"b19_close","text":"[warm] Who is working on the support goal? Now Maya can answer at a glance. Starmap links the work itself, and shows which goals nobody is working on."}
+]

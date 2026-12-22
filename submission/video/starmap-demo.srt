@@ -1,0 +1,368 @@
+1
+00:00:00,901 --> 00:00:01,594
+Monday morning.
+
+2
+00:00:01,594 --> 00:00:04,700
+Maya's CEO asks her one question.
+
+3
+00:00:04,700 --> 00:00:06,920
+Who is working on the support goal?
+
+4
+00:00:08,560 --> 00:00:10,080
+She opens Jira.
+
+5
+00:00:10,080 --> 00:00:12,620
+A hundred and forty open issues.
+
+6
+00:00:12,620 --> 00:00:15,985
+Not one is linked to a goal.
+
+7
+00:00:15,985 --> 00:00:17,820
+The honest answer is nobody.
+
+8
+00:00:17,820 --> 00:00:19,870
+For five weeks.
+
+9
+00:00:20,670 --> 00:00:22,777
+Goal apps show the goals people remember
+
+10
+00:00:22,777 --> 00:00:23,550
+to link.
+
+11
+00:00:23,550 --> 00:00:26,172
+Starmap links the work itself,
+
+12
+00:00:26,172 --> 00:00:27,750
+explains every link,
+
+13
+00:00:27,750 --> 00:00:30,460
+and shows which goals nobody is working on.
+
+14
+00:00:31,260 --> 00:00:32,369
+This is Starmap,
+
+15
+00:00:32,369 --> 00:00:35,020
+inside Jira. Alignment:
+
+16
+00:00:35,020 --> 00:00:36,620
+sixty percent.
+
+17
+00:00:36,620 --> 00:00:38,920
+Twenty items serve no goal,
+
+18
+00:00:38,920 --> 00:00:41,370
+and one goal has no work at all.
+
+19
+00:00:41,570 --> 00:00:43,330
+She clicks Heal links.
+
+20
+00:00:43,330 --> 00:00:46,743
+Starmap scores every unlinked item against
+
+21
+00:00:46,743 --> 00:00:47,778
+every goal.
+
+22
+00:00:47,778 --> 00:00:49,890
+Fourteen it is sure about,
+
+23
+00:00:49,890 --> 00:00:51,090
+so it links them.
+
+24
+00:00:51,090 --> 00:00:53,840
+Sixty percent, to eighty-nine.
+
+25
+00:00:55,040 --> 00:00:56,480
+Each link says why:
+
+26
+00:00:56,480 --> 00:00:58,660
+the words it shares with the goal,
+
+27
+00:00:58,660 --> 00:01:01,100
+and what its siblings already serve.
+
+28
+00:01:01,100 --> 00:01:04,510
+One Undo reverses the whole batch.
+
+29
+00:01:04,710 --> 00:01:06,577
+Three are close calls.
+
+30
+00:01:06,577 --> 00:01:07,790
+So it asks her,
+
+31
+00:01:07,790 --> 00:01:09,140
+instead of guessing.
+
+32
+00:01:09,540 --> 00:01:11,956
+And this is our live Jira site.
+
+33
+00:01:11,956 --> 00:01:14,226
+Same data, same result:
+
+34
+00:01:14,226 --> 00:01:17,490
+eighty-nine percent, written to each issue.
+
+35
+00:01:17,990 --> 00:01:20,760
+But one goal still has no work.
+
+36
+00:01:20,760 --> 00:01:23,230
+Ask the Starmap agent in Rovo,
+
+37
+00:01:23,230 --> 00:01:24,699
+and it names it:
+
+38
+00:01:24,699 --> 00:01:26,580
+Reduce support load.
+
+39
+00:01:27,080 --> 00:01:28,500
+So she clicks Rescue.
+
+40
+00:01:28,500 --> 00:01:31,740
+The same matching runs over customer requests
+
+41
+00:01:31,740 --> 00:01:33,240
+and past epics.
+
+42
+00:01:33,240 --> 00:01:35,069
+Top idea:
+
+43
+00:01:35,069 --> 00:01:36,760
+refund status.
+
+44
+00:01:36,760 --> 00:01:39,600
+Eleven requests, from named customers.
+
+45
+00:01:39,600 --> 00:01:41,420
+A similar past epic,
+
+46
+00:01:41,420 --> 00:01:42,880
+and what it achieved.
+
+47
+00:01:42,880 --> 00:01:44,870
+A suggested owner.
+
+48
+00:01:45,401 --> 00:01:46,560
+Create epic.
+
+49
+00:01:46,560 --> 00:01:48,540
+The goal is on track again.
+
+50
+00:01:51,040 --> 00:01:52,900
+New work links itself.
+
+51
+00:01:52,900 --> 00:01:54,960
+A teammate creates an issue.
+
+52
+00:01:54,960 --> 00:01:57,380
+A Forge trigger scores it and writes
+
+53
+00:01:57,380 --> 00:01:58,107
+the link.
+
+54
+00:01:58,107 --> 00:02:01,760
+Forge Realtime pushes it to every open map.
+
+55
+00:02:01,760 --> 00:02:03,609
+On the live site:
+
+56
+00:02:03,609 --> 00:02:06,384
+platform uptime, ninety-one percent,
+
+57
+00:02:06,384 --> 00:02:07,710
+with Undo.
+
+58
+00:02:08,410 --> 00:02:10,580
+Every step is on the record.
+
+59
+00:02:10,580 --> 00:02:14,190
+The Activity log lists each Atlassian call:
+
+60
+00:02:14,190 --> 00:02:17,150
+the trigger, each issue property written,
+
+61
+00:02:17,150 --> 00:02:18,750
+the Realtime push,
+
+62
+00:02:18,750 --> 00:02:20,586
+the Teamwork Graph read.
+
+63
+00:02:20,586 --> 00:02:22,760
+Real keys.
+
+64
+00:02:23,260 --> 00:02:26,044
+Work that is already linked is left alone.
+
+65
+00:02:26,044 --> 00:02:28,826
+Done work is never auto-linked.
+
+66
+00:02:28,826 --> 00:02:30,980
+Inside any issue,
+
+67
+00:02:30,980 --> 00:02:33,160
+a panel shows the goal it serves.
+
+68
+00:02:33,160 --> 00:02:36,650
+And a time-lapse shows the week alignment slipped.
+
+69
+00:02:37,050 --> 00:02:39,258
+Goals come from Teamwork Graph,
+
+70
+00:02:39,258 --> 00:02:41,337
+plus goals made in the app.
+
+71
+00:02:41,337 --> 00:02:43,870
+Links live on the Jira issue itself.
+
+72
+00:02:43,870 --> 00:02:46,500
+The same engine is a Rovo agent,
+
+73
+00:02:46,500 --> 00:02:48,280
+and MCP tools.
+
+74
+00:02:48,949 --> 00:02:50,733
+Teamwork Graph was built to show what
+
+75
+00:02:50,733 --> 00:02:51,773
+is connected.
+
+76
+00:02:51,773 --> 00:02:54,390
+We use it to find what is not.
+
+77
+00:02:55,290 --> 00:02:57,130
+Does it link the right things?
+
+78
+00:02:57,130 --> 00:02:59,957
+We wrote twenty-six synthetic cases,
+
+79
+00:02:59,957 --> 00:03:02,010
+blind, before any run.
+
+80
+00:03:02,010 --> 00:03:04,950
+Starmap made eight automatic links.
+
+81
+00:03:04,950 --> 00:03:06,450
+One was wrong.
+
+82
+00:03:06,450 --> 00:03:09,578
+A keyword baseline made twenty-three.
+
+83
+00:03:09,578 --> 00:03:10,1000
+Fourteen were wrong.
+
+84
+00:03:13,900 --> 00:03:15,797
+The matching is lexical:
+
+85
+00:03:15,797 --> 00:03:17,527
+shared words, not meaning.
+
+86
+00:03:17,527 --> 00:03:19,660
+It missed three paraphrases.
+
+87
+00:03:19,660 --> 00:03:21,740
+That is why close calls go to
+
+88
+00:03:21,740 --> 00:03:22,730
+a person.
+
+89
+00:03:23,570 --> 00:03:25,990
+Who is working on the support goal?
+
+90
+00:03:25,990 --> 00:03:28,870
+Now Maya can answer at a glance.
+
+91
+00:03:28,870 --> 00:03:31,230
+Starmap links the work itself,
+
+92
+00:03:31,230 --> 00:03:34,180
+and shows which goals nobody is working on.
+

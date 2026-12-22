@@ -1,0 +1,2444 @@
+{
+ "fps": 30,
+ "total": 6637,
+ "endcard": 6427,
+ "beats": [
+  {
+   "id": "b01_hook",
+   "from": 12,
+   "dur": 237,
+   "vo": 20,
+   "voDur": 209,
+   "caps": [
+    {
+     "text": "Monday morning.",
+     "from": 27,
+     "to": 48
+    },
+    {
+     "text": "Maya's CEO asks her one question.",
+     "from": 48,
+     "to": 141
+    },
+    {
+     "text": "Who is working on the support goal?",
+     "from": 141,
+     "to": 208
+    }
+   ],
+   "words": [
+    {
+     "w": "Monday",
+     "f": 27
+    },
+    {
+     "w": "morning.",
+     "f": 31
+    },
+    {
+     "w": "Maya's",
+     "f": 48
+    },
+    {
+     "w": "CEO",
+     "f": 74
+    },
+    {
+     "w": "asks",
+     "f": 87
+    },
+    {
+     "w": "her",
+     "f": 100
+    },
+    {
+     "w": "one",
+     "f": 105
+    },
+    {
+     "w": "question.",
+     "f": 110
+    },
+    {
+     "w": "Who",
+     "f": 141
+    },
+    {
+     "w": "is",
+     "f": 152
+    },
+    {
+     "w": "working",
+     "f": 158
+    },
+    {
+     "w": "on",
+     "f": 167
+    },
+    {
+     "w": "the",
+     "f": 169
+    },
+    {
+     "w": "support",
+     "f": 172
+    },
+    {
+     "w": "goal?",
+     "f": 185
+    }
+   ]
+  },
+  {
+   "id": "b02_turn",
+   "from": 249,
+   "dur": 363,
+   "vo": 257,
+   "voDur": 329,
+   "caps": [
+    {
+     "text": "She opens Jira.",
+     "from": 257,
+     "to": 302
+    },
+    {
+     "text": "A hundred and forty open issues.",
+     "from": 302,
+     "to": 379
+    },
+    {
+     "text": "Not one is linked to a goal.",
+     "from": 379,
+     "to": 480
+    },
+    {
+     "text": "The honest answer is nobody.",
+     "from": 480,
+     "to": 535
+    },
+    {
+     "text": "For five weeks.",
+     "from": 535,
+     "to": 596
+    }
+   ],
+   "words": [
+    {
+     "w": "She",
+     "f": 257
+    },
+    {
+     "w": "opens",
+     "f": 264
+    },
+    {
+     "w": "Jira.",
+     "f": 276
+    },
+    {
+     "w": "A",
+     "f": 302
+    },
+    {
+     "w": "hundred",
+     "f": 316
+    },
+    {
+     "w": "and",
+     "f": 327
+    },
+    {
+     "w": "forty",
+     "f": 331
+    },
+    {
+     "w": "open",
+     "f": 343
+    },
+    {
+     "w": "issues.",
+     "f": 355
+    },
+    {
+     "w": "Not",
+     "f": 379
+    },
+    {
+     "w": "one",
+     "f": 400
+    },
+    {
+     "w": "is",
+     "f": 407
+    },
+    {
+     "w": "linked",
+     "f": 412
+    },
+    {
+     "w": "to",
+     "f": 422
+    },
+    {
+     "w": "a",
+     "f": 426
+    },
+    {
+     "w": "goal.",
+     "f": 430
+    },
+    {
+     "w": "The",
+     "f": 480
+    },
+    {
+     "w": "honest",
+     "f": 482
+    },
+    {
+     "w": "answer",
+     "f": 493
+    },
+    {
+     "w": "is",
+     "f": 504
+    },
+    {
+     "w": "nobody.",
+     "f": 511
+    },
+    {
+     "w": "For",
+     "f": 535
+    },
+    {
+     "w": "five",
+     "f": 557
+    },
+    {
+     "w": "weeks.",
+     "f": 569
+    }
+   ]
+  },
+  {
+   "id": "b03_contrast",
+   "from": 613,
+   "dur": 318,
+   "vo": 620,
+   "voDur": 283,
+   "caps": [
+    {
+     "text": "Goal apps show the goals people remember",
+     "from": 620,
+     "to": 683
+    },
+    {
+     "text": "to link.",
+     "from": 683,
+     "to": 706
+    },
+    {
+     "text": "Starmap links the work itself,",
+     "from": 706,
+     "to": 785
+    },
+    {
+     "text": "explains every link,",
+     "from": 785,
+     "to": 832
+    },
+    {
+     "text": "and shows which goals nobody is working on.",
+     "from": 832,
+     "to": 914
+    }
+   ],
+   "words": [
+    {
+     "w": "Goal",
+     "f": 620
+    },
+    {
+     "w": "apps",
+     "f": 629
+    },
+    {
+     "w": "show",
+     "f": 639
+    },
+    {
+     "w": "the",
+     "f": 647
+    },
+    {
+     "w": "goals",
+     "f": 650
+    },
+    {
+     "w": "people",
+     "f": 660
+    },
+    {
+     "w": "remember",
+     "f": 670
+    },
+    {
+     "w": "to",
+     "f": 683
+    },
+    {
+     "w": "link.",
+     "f": 687
+    },
+    {
+     "w": "Starmap",
+     "f": 706
+    },
+    {
+     "w": "links",
+     "f": 735
+    },
+    {
+     "w": "the",
+     "f": 746
+    },
+    {
+     "w": "work",
+     "f": 749
+    },
+    {
+     "w": "itself,",
+     "f": 759
+    },
+    {
+     "w": "explains",
+     "f": 785
+    },
+    {
+     "w": "every",
+     "f": 802
+    },
+    {
+     "w": "link,",
+     "f": 815
+    },
+    {
+     "w": "and",
+     "f": 832
+    },
+    {
+     "w": "shows",
+     "f": 838
+    },
+    {
+     "w": "which",
+     "f": 847
+    },
+    {
+     "w": "goals",
+     "f": 855
+    },
+    {
+     "w": "nobody",
+     "f": 867
+    },
+    {
+     "w": "is",
+     "f": 878
+    },
+    {
+     "w": "working",
+     "f": 881
+    },
+    {
+     "w": "on.",
+     "f": 894
+    }
+   ]
+  },
+  {
+   "id": "b04_map",
+   "from": 930,
+   "dur": 309,
+   "vo": 938,
+   "voDur": 293,
+   "caps": [
+    {
+     "text": "This is Starmap,",
+     "from": 938,
+     "to": 971
+    },
+    {
+     "text": "inside Jira. Alignment:",
+     "from": 971,
+     "to": 1051
+    },
+    {
+     "text": "sixty percent.",
+     "from": 1051,
+     "to": 1099
+    },
+    {
+     "text": "Twenty items serve no goal,",
+     "from": 1099,
+     "to": 1168
+    },
+    {
+     "text": "and one goal has no work at all.",
+     "from": 1168,
+     "to": 1241
+    }
+   ],
+   "words": [
+    {
+     "w": "This",
+     "f": 938
+    },
+    {
+     "w": "is",
+     "f": 942
+    },
+    {
+     "w": "Starmap,",
+     "f": 947
+    },
+    {
+     "w": "inside",
+     "f": 971
+    },
+    {
+     "w": "Jira.",
+     "f": 986
+    },
+    {
+     "w": "Alignment:",
+     "f": 1007
+    },
+    {
+     "w": "sixty",
+     "f": 1051
+    },
+    {
+     "w": "percent.",
+     "f": 1065
+    },
+    {
+     "w": "Twenty",
+     "f": 1099
+    },
+    {
+     "w": "items",
+     "f": 1116
+    },
+    {
+     "w": "serve",
+     "f": 1131
+    },
+    {
+     "w": "no",
+     "f": 1141
+    },
+    {
+     "w": "goal,",
+     "f": 1147
+    },
+    {
+     "w": "and",
+     "f": 1168
+    },
+    {
+     "w": "one",
+     "f": 1175
+    },
+    {
+     "w": "goal",
+     "f": 1182
+    },
+    {
+     "w": "has",
+     "f": 1192
+    },
+    {
+     "w": "no",
+     "f": 1199
+    },
+    {
+     "w": "work",
+     "f": 1204
+    },
+    {
+     "w": "at",
+     "f": 1213
+    },
+    {
+     "w": "all.",
+     "f": 1219
+    }
+   ]
+  },
+  {
+   "id": "b05_heal",
+   "from": 1240,
+   "dur": 404,
+   "vo": 1247,
+   "voDur": 358,
+   "caps": [
+    {
+     "text": "She clicks Heal links.",
+     "from": 1247,
+     "to": 1300
+    },
+    {
+     "text": "Starmap scores every unlinked item against",
+     "from": 1300,
+     "to": 1402
+    },
+    {
+     "text": "every goal.",
+     "from": 1402,
+     "to": 1433
+    },
+    {
+     "text": "Fourteen it is sure about,",
+     "from": 1433,
+     "to": 1497
+    },
+    {
+     "text": "so it links them.",
+     "from": 1497,
+     "to": 1533
+    },
+    {
+     "text": "Sixty percent, to eighty-nine.",
+     "from": 1533,
+     "to": 1615
+    }
+   ],
+   "words": [
+    {
+     "w": "She",
+     "f": 1247
+    },
+    {
+     "w": "clicks",
+     "f": 1253
+    },
+    {
+     "w": "Heal",
+     "f": 1264
+    },
+    {
+     "w": "links.",
+     "f": 1276
+    },
+    {
+     "w": "Starmap",
+     "f": 1300
+    },
+    {
+     "w": "scores",
+     "f": 1338
+    },
+    {
+     "w": "every",
+     "f": 1352
+    },
+    {
+     "w": "unlinked",
+     "f": 1363
+    },
+    {
+     "w": "item",
+     "f": 1380
+    },
+    {
+     "w": "against",
+     "f": 1392
+    },
+    {
+     "w": "every",
+     "f": 1402
+    },
+    {
+     "w": "goal.",
+     "f": 1413
+    },
+    {
+     "w": "Fourteen",
+     "f": 1433
+    },
+    {
+     "w": "it",
+     "f": 1466
+    },
+    {
+     "w": "is",
+     "f": 1469
+    },
+    {
+     "w": "sure",
+     "f": 1474
+    },
+    {
+     "w": "about,",
+     "f": 1482
+    },
+    {
+     "w": "so",
+     "f": 1497
+    },
+    {
+     "w": "it",
+     "f": 1502
+    },
+    {
+     "w": "links",
+     "f": 1505
+    },
+    {
+     "w": "them.",
+     "f": 1515
+    },
+    {
+     "w": "Sixty",
+     "f": 1533
+    },
+    {
+     "w": "percent,",
+     "f": 1558
+    },
+    {
+     "w": "to",
+     "f": 1576
+    },
+    {
+     "w": "eighty-nine.",
+     "f": 1580
+    }
+   ]
+  },
+  {
+   "id": "b06_why",
+   "from": 1644,
+   "dur": 290,
+   "vo": 1651,
+   "voDur": 274,
+   "caps": [
+    {
+     "text": "Each link says why:",
+     "from": 1651,
+     "to": 1694
+    },
+    {
+     "text": "the words it shares with the goal,",
+     "from": 1694,
+     "to": 1760
+    },
+    {
+     "text": "and what its siblings already serve.",
+     "from": 1760,
+     "to": 1833
+    },
+    {
+     "text": "One Undo reverses the whole batch.",
+     "from": 1833,
+     "to": 1935
+    }
+   ],
+   "words": [
+    {
+     "w": "Each",
+     "f": 1651
+    },
+    {
+     "w": "link",
+     "f": 1660
+    },
+    {
+     "w": "says",
+     "f": 1668
+    },
+    {
+     "w": "why:",
+     "f": 1678
+    },
+    {
+     "w": "the",
+     "f": 1694
+    },
+    {
+     "w": "words",
+     "f": 1711
+    },
+    {
+     "w": "it",
+     "f": 1722
+    },
+    {
+     "w": "shares",
+     "f": 1725
+    },
+    {
+     "w": "with",
+     "f": 1736
+    },
+    {
+     "w": "the",
+     "f": 1741
+    },
+    {
+     "w": "goal,",
+     "f": 1745
+    },
+    {
+     "w": "and",
+     "f": 1760
+    },
+    {
+     "w": "what",
+     "f": 1770
+    },
+    {
+     "w": "its",
+     "f": 1775
+    },
+    {
+     "w": "siblings",
+     "f": 1780
+    },
+    {
+     "w": "already",
+     "f": 1794
+    },
+    {
+     "w": "serve.",
+     "f": 1808
+    },
+    {
+     "w": "One",
+     "f": 1833
+    },
+    {
+     "w": "Undo",
+     "f": 1863
+    },
+    {
+     "w": "reverses",
+     "f": 1879
+    },
+    {
+     "w": "the",
+     "f": 1895
+    },
+    {
+     "w": "whole",
+     "f": 1900
+    },
+    {
+     "w": "batch.",
+     "f": 1908
+    }
+   ]
+  },
+  {
+   "id": "b07_questions",
+   "from": 1934,
+   "dur": 145,
+   "vo": 1941,
+   "voDur": 122,
+   "caps": [
+    {
+     "text": "Three are close calls.",
+     "from": 1941,
+     "to": 1997
+    },
+    {
+     "text": "So it asks her,",
+     "from": 1997,
+     "to": 2034
+    },
+    {
+     "text": "instead of guessing.",
+     "from": 2034,
+     "to": 2074
+    }
+   ],
+   "words": [
+    {
+     "w": "Three",
+     "f": 1941
+    },
+    {
+     "w": "are",
+     "f": 1950
+    },
+    {
+     "w": "close",
+     "f": 1955
+    },
+    {
+     "w": "calls.",
+     "f": 1966
+    },
+    {
+     "w": "So",
+     "f": 1997
+    },
+    {
+     "w": "it",
+     "f": 2008
+    },
+    {
+     "w": "asks",
+     "f": 2013
+    },
+    {
+     "w": "her,",
+     "f": 2022
+    },
+    {
+     "w": "instead",
+     "f": 2034
+    },
+    {
+     "w": "of",
+     "f": 2043
+    },
+    {
+     "w": "guessing.",
+     "f": 2046
+    }
+   ]
+  },
+  {
+   "id": "b08_live89",
+   "from": 2079,
+   "dur": 253,
+   "vo": 2086,
+   "voDur": 228,
+   "caps": [
+    {
+     "text": "And this is our live Jira site.",
+     "from": 2086,
+     "to": 2159
+    },
+    {
+     "text": "Same data, same result:",
+     "from": 2159,
+     "to": 2227
+    },
+    {
+     "text": "eighty-nine percent, written to each issue.",
+     "from": 2227,
+     "to": 2325
+    }
+   ],
+   "words": [
+    {
+     "w": "And",
+     "f": 2086
+    },
+    {
+     "w": "this",
+     "f": 2092
+    },
+    {
+     "w": "is",
+     "f": 2097
+    },
+    {
+     "w": "our",
+     "f": 2100
+    },
+    {
+     "w": "live",
+     "f": 2108
+    },
+    {
+     "w": "Jira",
+     "f": 2120
+    },
+    {
+     "w": "site.",
+     "f": 2132
+    },
+    {
+     "w": "Same",
+     "f": 2159
+    },
+    {
+     "w": "data,",
+     "f": 2173
+    },
+    {
+     "w": "same",
+     "f": 2191
+    },
+    {
+     "w": "result:",
+     "f": 2199
+    },
+    {
+     "w": "eighty-nine",
+     "f": 2227
+    },
+    {
+     "w": "percent,",
+     "f": 2242
+    },
+    {
+     "w": "written",
+     "f": 2268
+    },
+    {
+     "w": "to",
+     "f": 2280
+    },
+    {
+     "w": "each",
+     "f": 2284
+    },
+    {
+     "w": "issue.",
+     "f": 2293
+    }
+   ]
+  },
+  {
+   "id": "b09_rovo",
+   "from": 2332,
+   "dur": 273,
+   "vo": 2340,
+   "voDur": 247,
+   "caps": [
+    {
+     "text": "But one goal still has no work.",
+     "from": 2340,
+     "to": 2423
+    },
+    {
+     "text": "Ask the Starmap agent in Rovo,",
+     "from": 2423,
+     "to": 2497
+    },
+    {
+     "text": "and it names it:",
+     "from": 2497,
+     "to": 2541
+    },
+    {
+     "text": "Reduce support load.",
+     "from": 2541,
+     "to": 2597
+    }
+   ],
+   "words": [
+    {
+     "w": "But",
+     "f": 2340
+    },
+    {
+     "w": "one",
+     "f": 2346
+    },
+    {
+     "w": "goal",
+     "f": 2354
+    },
+    {
+     "w": "still",
+     "f": 2365
+    },
+    {
+     "w": "has",
+     "f": 2373
+    },
+    {
+     "w": "no",
+     "f": 2380
+    },
+    {
+     "w": "work.",
+     "f": 2386
+    },
+    {
+     "w": "Ask",
+     "f": 2423
+    },
+    {
+     "w": "the",
+     "f": 2439
+    },
+    {
+     "w": "Starmap",
+     "f": 2443
+    },
+    {
+     "w": "agent",
+     "f": 2459
+    },
+    {
+     "w": "in",
+     "f": 2471
+    },
+    {
+     "w": "Rovo,",
+     "f": 2476
+    },
+    {
+     "w": "and",
+     "f": 2497
+    },
+    {
+     "w": "it",
+     "f": 2501
+    },
+    {
+     "w": "names",
+     "f": 2505
+    },
+    {
+     "w": "it:",
+     "f": 2516
+    },
+    {
+     "w": "Reduce",
+     "f": 2541
+    },
+    {
+     "w": "support",
+     "f": 2555
+    },
+    {
+     "w": "load.",
+     "f": 2573
+    }
+   ]
+  },
+  {
+   "id": "b10_rescue",
+   "from": 2605,
+   "dur": 540,
+   "vo": 2612,
+   "voDur": 523,
+   "caps": [
+    {
+     "text": "So she clicks Rescue.",
+     "from": 2612,
+     "to": 2655
+    },
+    {
+     "text": "The same matching runs over customer requests",
+     "from": 2655,
+     "to": 2752
+    },
+    {
+     "text": "and past epics.",
+     "from": 2752,
+     "to": 2797
+    },
+    {
+     "text": "Top idea:",
+     "from": 2797,
+     "to": 2852
+    },
+    {
+     "text": "refund status.",
+     "from": 2852,
+     "to": 2903
+    },
+    {
+     "text": "Eleven requests, from named customers.",
+     "from": 2903,
+     "to": 2988
+    },
+    {
+     "text": "A similar past epic,",
+     "from": 2988,
+     "to": 3043
+    },
+    {
+     "text": "and what it achieved.",
+     "from": 3043,
+     "to": 3086
+    },
+    {
+     "text": "A suggested owner.",
+     "from": 3086,
+     "to": 3146
+    }
+   ],
+   "words": [
+    {
+     "w": "So",
+     "f": 2612
+    },
+    {
+     "w": "she",
+     "f": 2617
+    },
+    {
+     "w": "clicks",
+     "f": 2623
+    },
+    {
+     "w": "Rescue.",
+     "f": 2632
+    },
+    {
+     "w": "The",
+     "f": 2655
+    },
+    {
+     "w": "same",
+     "f": 2677
+    },
+    {
+     "w": "matching",
+     "f": 2688
+    },
+    {
+     "w": "runs",
+     "f": 2703
+    },
+    {
+     "w": "over",
+     "f": 2710
+    },
+    {
+     "w": "customer",
+     "f": 2717
+    },
+    {
+     "w": "requests",
+     "f": 2732
+    },
+    {
+     "w": "and",
+     "f": 2752
+    },
+    {
+     "w": "past",
+     "f": 2764
+    },
+    {
+     "w": "epics.",
+     "f": 2776
+    },
+    {
+     "w": "Top",
+     "f": 2797
+    },
+    {
+     "w": "idea:",
+     "f": 2822
+    },
+    {
+     "w": "refund",
+     "f": 2852
+    },
+    {
+     "w": "status.",
+     "f": 2867
+    },
+    {
+     "w": "Eleven",
+     "f": 2903
+    },
+    {
+     "w": "requests,",
+     "f": 2919
+    },
+    {
+     "w": "from",
+     "f": 2942
+    },
+    {
+     "w": "named",
+     "f": 2948
+    },
+    {
+     "w": "customers.",
+     "f": 2957
+    },
+    {
+     "w": "A",
+     "f": 2988
+    },
+    {
+     "w": "similar",
+     "f": 3000
+    },
+    {
+     "w": "past",
+     "f": 3013
+    },
+    {
+     "w": "epic,",
+     "f": 3025
+    },
+    {
+     "w": "and",
+     "f": 3043
+    },
+    {
+     "w": "what",
+     "f": 3046
+    },
+    {
+     "w": "it",
+     "f": 3052
+    },
+    {
+     "w": "achieved.",
+     "f": 3056
+    },
+    {
+     "w": "A",
+     "f": 3086
+    },
+    {
+     "w": "suggested",
+     "f": 3102
+    },
+    {
+     "w": "owner.",
+     "f": 3121
+    }
+   ]
+  },
+  {
+   "id": "b11_create",
+   "from": 3145,
+   "dur": 179,
+   "vo": 3152,
+   "voDur": 94,
+   "caps": [
+    {
+     "text": "Create epic.",
+     "from": 3162,
+     "to": 3197
+    },
+    {
+     "text": "The goal is on track again.",
+     "from": 3197,
+     "to": 3256
+    }
+   ],
+   "words": [
+    {
+     "w": "Create",
+     "f": 3162
+    },
+    {
+     "w": "epic.",
+     "f": 3168
+    },
+    {
+     "w": "The",
+     "f": 3197
+    },
+    {
+     "w": "goal",
+     "f": 3206
+    },
+    {
+     "w": "is",
+     "f": 3214
+    },
+    {
+     "w": "on",
+     "f": 3218
+    },
+    {
+     "w": "track",
+     "f": 3223
+    },
+    {
+     "w": "again.",
+     "f": 3233
+    }
+   ]
+  },
+  {
+   "id": "b12_trigger",
+   "from": 3324,
+   "dur": 521,
+   "vo": 3331,
+   "voDur": 490,
+   "caps": [
+    {
+     "text": "New work links itself.",
+     "from": 3331,
+     "to": 3387
+    },
+    {
+     "text": "A teammate creates an issue.",
+     "from": 3387,
+     "to": 3449
+    },
+    {
+     "text": "A Forge trigger scores it and writes",
+     "from": 3449,
+     "to": 3521
+    },
+    {
+     "text": "the link.",
+     "from": 3521,
+     "to": 3543
+    },
+    {
+     "text": "Forge Realtime pushes it to every open map.",
+     "from": 3543,
+     "to": 3653
+    },
+    {
+     "text": "On the live site:",
+     "from": 3653,
+     "to": 3708
+    },
+    {
+     "text": "platform uptime, ninety-one percent,",
+     "from": 3708,
+     "to": 3792
+    },
+    {
+     "text": "with Undo.",
+     "from": 3792,
+     "to": 3831
+    }
+   ],
+   "words": [
+    {
+     "w": "New",
+     "f": 3331
+    },
+    {
+     "w": "work",
+     "f": 3338
+    },
+    {
+     "w": "links",
+     "f": 3350
+    },
+    {
+     "w": "itself.",
+     "f": 3360
+    },
+    {
+     "w": "A",
+     "f": 3387
+    },
+    {
+     "w": "teammate",
+     "f": 3393
+    },
+    {
+     "w": "creates",
+     "f": 3409
+    },
+    {
+     "w": "an",
+     "f": 3421
+    },
+    {
+     "w": "issue.",
+     "f": 3424
+    },
+    {
+     "w": "A",
+     "f": 3449
+    },
+    {
+     "w": "Forge",
+     "f": 3461
+    },
+    {
+     "w": "trigger",
+     "f": 3474
+    },
+    {
+     "w": "scores",
+     "f": 3484
+    },
+    {
+     "w": "it",
+     "f": 3498
+    },
+    {
+     "w": "and",
+     "f": 3503
+    },
+    {
+     "w": "writes",
+     "f": 3511
+    },
+    {
+     "w": "the",
+     "f": 3521
+    },
+    {
+     "w": "link.",
+     "f": 3526
+    },
+    {
+     "w": "Forge",
+     "f": 3543
+    },
+    {
+     "w": "Realtime",
+     "f": 3574
+    },
+    {
+     "w": "pushes",
+     "f": 3592
+    },
+    {
+     "w": "it",
+     "f": 3603
+    },
+    {
+     "w": "to",
+     "f": 3606
+    },
+    {
+     "w": "every",
+     "f": 3611
+    },
+    {
+     "w": "open",
+     "f": 3622
+    },
+    {
+     "w": "map.",
+     "f": 3634
+    },
+    {
+     "w": "On",
+     "f": 3653
+    },
+    {
+     "w": "the",
+     "f": 3668
+    },
+    {
+     "w": "live",
+     "f": 3674
+    },
+    {
+     "w": "site:",
+     "f": 3684
+    },
+    {
+     "w": "platform",
+     "f": 3708
+    },
+    {
+     "w": "uptime,",
+     "f": 3723
+    },
+    {
+     "w": "ninety-one",
+     "f": 3750
+    },
+    {
+     "w": "percent,",
+     "f": 3765
+    },
+    {
+     "w": "with",
+     "f": 3792
+    },
+    {
+     "w": "Undo.",
+     "f": 3803
+    }
+   ]
+  },
+  {
+   "id": "b13_activity",
+   "from": 3845,
+   "dur": 445,
+   "vo": 3852,
+   "voDur": 420,
+   "caps": [
+    {
+     "text": "Every step is on the record.",
+     "from": 3852,
+     "to": 3917
+    },
+    {
+     "text": "The Activity log lists each Atlassian call:",
+     "from": 3917,
+     "to": 4026
+    },
+    {
+     "text": "the trigger, each issue property written,",
+     "from": 4026,
+     "to": 4114
+    },
+    {
+     "text": "the Realtime push,",
+     "from": 4114,
+     "to": 4162
+    },
+    {
+     "text": "the Teamwork Graph read.",
+     "from": 4162,
+     "to": 4218
+    },
+    {
+     "text": "Real keys.",
+     "from": 4218,
+     "to": 4283
+    }
+   ],
+   "words": [
+    {
+     "w": "Every",
+     "f": 3852
+    },
+    {
+     "w": "step",
+     "f": 3862
+    },
+    {
+     "w": "is",
+     "f": 3872
+    },
+    {
+     "w": "on",
+     "f": 3875
+    },
+    {
+     "w": "the",
+     "f": 3879
+    },
+    {
+     "w": "record.",
+     "f": 3883
+    },
+    {
+     "w": "The",
+     "f": 3917
+    },
+    {
+     "w": "Activity",
+     "f": 3931
+    },
+    {
+     "w": "log",
+     "f": 3948
+    },
+    {
+     "w": "lists",
+     "f": 3958
+    },
+    {
+     "w": "each",
+     "f": 3974
+    },
+    {
+     "w": "Atlassian",
+     "f": 3982
+    },
+    {
+     "w": "call:",
+     "f": 4001
+    },
+    {
+     "w": "the",
+     "f": 4026
+    },
+    {
+     "w": "trigger,",
+     "f": 4029
+    },
+    {
+     "w": "each",
+     "f": 4056
+    },
+    {
+     "w": "issue",
+     "f": 4066
+    },
+    {
+     "w": "property",
+     "f": 4077
+    },
+    {
+     "w": "written,",
+     "f": 4089
+    },
+    {
+     "w": "the",
+     "f": 4114
+    },
+    {
+     "w": "Realtime",
+     "f": 4119
+    },
+    {
+     "w": "push,",
+     "f": 4138
+    },
+    {
+     "w": "the",
+     "f": 4162
+    },
+    {
+     "w": "Teamwork",
+     "f": 4167
+    },
+    {
+     "w": "Graph",
+     "f": 4183
+    },
+    {
+     "w": "read.",
+     "f": 4195
+    },
+    {
+     "w": "Real",
+     "f": 4218
+    },
+    {
+     "w": "keys.",
+     "f": 4252
+    }
+   ]
+  },
+  {
+   "id": "b14_normal",
+   "from": 4290,
+   "dur": 414,
+   "vo": 4298,
+   "voDur": 391,
+   "caps": [
+    {
+     "text": "Work that is already linked is left alone.",
+     "from": 4298,
+     "to": 4381
+    },
+    {
+     "text": "Done work is never auto-linked.",
+     "from": 4381,
+     "to": 4465
+    },
+    {
+     "text": "Inside any issue,",
+     "from": 4465,
+     "to": 4529
+    },
+    {
+     "text": "a panel shows the goal it serves.",
+     "from": 4529,
+     "to": 4595
+    },
+    {
+     "text": "And a time-lapse shows the week alignment slipped.",
+     "from": 4595,
+     "to": 4699
+    }
+   ],
+   "words": [
+    {
+     "w": "Work",
+     "f": 4298
+    },
+    {
+     "w": "that",
+     "f": 4308
+    },
+    {
+     "w": "is",
+     "f": 4313
+    },
+    {
+     "w": "already",
+     "f": 4316
+    },
+    {
+     "w": "linked",
+     "f": 4329
+    },
+    {
+     "w": "is",
+     "f": 4345
+    },
+    {
+     "w": "left",
+     "f": 4350
+    },
+    {
+     "w": "alone.",
+     "f": 4358
+    },
+    {
+     "w": "Done",
+     "f": 4381
+    },
+    {
+     "w": "work",
+     "f": 4411
+    },
+    {
+     "w": "is",
+     "f": 4422
+    },
+    {
+     "w": "never",
+     "f": 4427
+    },
+    {
+     "w": "auto-linked.",
+     "f": 4439
+    },
+    {
+     "w": "Inside",
+     "f": 4465
+    },
+    {
+     "w": "any",
+     "f": 4504
+    },
+    {
+     "w": "issue,",
+     "f": 4513
+    },
+    {
+     "w": "a",
+     "f": 4529
+    },
+    {
+     "w": "panel",
+     "f": 4533
+    },
+    {
+     "w": "shows",
+     "f": 4546
+    },
+    {
+     "w": "the",
+     "f": 4553
+    },
+    {
+     "w": "goal",
+     "f": 4559
+    },
+    {
+     "w": "it",
+     "f": 4567
+    },
+    {
+     "w": "serves.",
+     "f": 4571
+    },
+    {
+     "w": "And",
+     "f": 4595
+    },
+    {
+     "w": "a",
+     "f": 4609
+    },
+    {
+     "w": "time-lapse",
+     "f": 4612
+    },
+    {
+     "w": "shows",
+     "f": 4638
+    },
+    {
+     "w": "the",
+     "f": 4646
+    },
+    {
+     "w": "week",
+     "f": 4650
+    },
+    {
+     "w": "alignment",
+     "f": 4657
+    },
+    {
+     "w": "slipped.",
+     "f": 4674
+    }
+   ]
+  },
+  {
+   "id": "b15_arch",
+   "from": 4704,
+   "dur": 349,
+   "vo": 4711,
+   "voDur": 326,
+   "caps": [
+    {
+     "text": "Goals come from Teamwork Graph,",
+     "from": 4711,
+     "to": 4778
+    },
+    {
+     "text": "plus goals made in the app.",
+     "from": 4778,
+     "to": 4840
+    },
+    {
+     "text": "Links live on the Jira issue itself.",
+     "from": 4840,
+     "to": 4916
+    },
+    {
+     "text": "The same engine is a Rovo agent,",
+     "from": 4916,
+     "to": 4995
+    },
+    {
+     "text": "and MCP tools.",
+     "from": 4995,
+     "to": 5048
+    }
+   ],
+   "words": [
+    {
+     "w": "Goals",
+     "f": 4711
+    },
+    {
+     "w": "come",
+     "f": 4722
+    },
+    {
+     "w": "from",
+     "f": 4727
+    },
+    {
+     "w": "Teamwork",
+     "f": 4735
+    },
+    {
+     "w": "Graph,",
+     "f": 4752
+    },
+    {
+     "w": "plus",
+     "f": 4778
+    },
+    {
+     "w": "goals",
+     "f": 4786
+    },
+    {
+     "w": "made",
+     "f": 4799
+    },
+    {
+     "w": "in",
+     "f": 4806
+    },
+    {
+     "w": "the",
+     "f": 4808
+    },
+    {
+     "w": "app.",
+     "f": 4813
+    },
+    {
+     "w": "Links",
+     "f": 4840
+    },
+    {
+     "w": "live",
+     "f": 4855
+    },
+    {
+     "w": "on",
+     "f": 4861
+    },
+    {
+     "w": "the",
+     "f": 4863
+    },
+    {
+     "w": "Jira",
+     "f": 4867
+    },
+    {
+     "w": "issue",
+     "f": 4881
+    },
+    {
+     "w": "itself.",
+     "f": 4891
+    },
+    {
+     "w": "The",
+     "f": 4916
+    },
+    {
+     "w": "same",
+     "f": 4934
+    },
+    {
+     "w": "engine",
+     "f": 4943
+    },
+    {
+     "w": "is",
+     "f": 4953
+    },
+    {
+     "w": "a",
+     "f": 4957
+    },
+    {
+     "w": "Rovo",
+     "f": 4961
+    },
+    {
+     "w": "agent,",
+     "f": 4975
+    },
+    {
+     "w": "and",
+     "f": 4995
+    },
+    {
+     "w": "MCP",
+     "f": 5004
+    },
+    {
+     "w": "tools.",
+     "f": 5019
+    }
+   ]
+  },
+  {
+   "id": "b16_insight",
+   "from": 5053,
+   "dur": 198,
+   "vo": 5060,
+   "voDur": 161,
+   "caps": [
+    {
+     "text": "Teamwork Graph was built to show what",
+     "from": 5068,
+     "to": 5122
+    },
+    {
+     "text": "is connected.",
+     "from": 5122,
+     "to": 5153
+    },
+    {
+     "text": "We use it to find what is not.",
+     "from": 5153,
+     "to": 5232
+    }
+   ],
+   "words": [
+    {
+     "w": "Teamwork",
+     "f": 5068
+    },
+    {
+     "w": "Graph",
+     "f": 5077
+    },
+    {
+     "w": "was",
+     "f": 5089
+    },
+    {
+     "w": "built",
+     "f": 5095
+    },
+    {
+     "w": "to",
+     "f": 5102
+    },
+    {
+     "w": "show",
+     "f": 5106
+    },
+    {
+     "w": "what",
+     "f": 5117
+    },
+    {
+     "w": "is",
+     "f": 5122
+    },
+    {
+     "w": "connected.",
+     "f": 5127
+    },
+    {
+     "w": "We",
+     "f": 5153
+    },
+    {
+     "w": "use",
+     "f": 5173
+    },
+    {
+     "w": "it",
+     "f": 5179
+    },
+    {
+     "w": "to",
+     "f": 5182
+    },
+    {
+     "w": "find",
+     "f": 5187
+    },
+    {
+     "w": "what",
+     "f": 5196
+    },
+    {
+     "w": "is",
+     "f": 5201
+    },
+    {
+     "w": "not.",
+     "f": 5207
+    }
+   ]
+  },
+  {
+   "id": "b17_eval",
+   "from": 5251,
+   "dur": 558,
+   "vo": 5259,
+   "voDur": 461,
+   "caps": [
+    {
+     "text": "Does it link the right things?",
+     "from": 5259,
+     "to": 5314
+    },
+    {
+     "text": "We wrote twenty-six synthetic cases,",
+     "from": 5314,
+     "to": 5399
+    },
+    {
+     "text": "blind, before any run.",
+     "from": 5399,
+     "to": 5460
+    },
+    {
+     "text": "Starmap made eight automatic links.",
+     "from": 5460,
+     "to": 5548
+    },
+    {
+     "text": "One was wrong.",
+     "from": 5548,
+     "to": 5593
+    },
+    {
+     "text": "A keyword baseline made twenty-three.",
+     "from": 5593,
+     "to": 5687
+    },
+    {
+     "text": "Fourteen were wrong.",
+     "from": 5687,
+     "to": 5730
+    }
+   ],
+   "words": [
+    {
+     "w": "Does",
+     "f": 5259
+    },
+    {
+     "w": "it",
+     "f": 5264
+    },
+    {
+     "w": "link",
+     "f": 5267
+    },
+    {
+     "w": "the",
+     "f": 5274
+    },
+    {
+     "w": "right",
+     "f": 5279
+    },
+    {
+     "w": "things?",
+     "f": 5287
+    },
+    {
+     "w": "We",
+     "f": 5314
+    },
+    {
+     "w": "wrote",
+     "f": 5339
+    },
+    {
+     "w": "twenty-six",
+     "f": 5347
+    },
+    {
+     "w": "synthetic",
+     "f": 5366
+    },
+    {
+     "w": "cases,",
+     "f": 5381
+    },
+    {
+     "w": "blind,",
+     "f": 5399
+    },
+    {
+     "w": "before",
+     "f": 5421
+    },
+    {
+     "w": "any",
+     "f": 5431
+    },
+    {
+     "w": "run.",
+     "f": 5439
+    },
+    {
+     "w": "Starmap",
+     "f": 5460
+    },
+    {
+     "w": "made",
+     "f": 5493
+    },
+    {
+     "w": "eight",
+     "f": 5502
+    },
+    {
+     "w": "automatic",
+     "f": 5510
+    },
+    {
+     "w": "links.",
+     "f": 5530
+    },
+    {
+     "w": "One",
+     "f": 5548
+    },
+    {
+     "w": "was",
+     "f": 5563
+    },
+    {
+     "w": "wrong.",
+     "f": 5570
+    },
+    {
+     "w": "A",
+     "f": 5593
+    },
+    {
+     "w": "keyword",
+     "f": 5609
+    },
+    {
+     "w": "baseline",
+     "f": 5625
+    },
+    {
+     "w": "made",
+     "f": 5642
+    },
+    {
+     "w": "twenty-three.",
+     "f": 5649
+    },
+    {
+     "w": "Fourteen",
+     "f": 5687
+    },
+    {
+     "w": "were",
+     "f": 5699
+    },
+    {
+     "w": "wrong.",
+     "f": 5707
+    }
+   ]
+  },
+  {
+   "id": "b18_limit",
+   "from": 5809,
+   "dur": 286,
+   "vo": 5817,
+   "voDur": 254,
+   "caps": [
+    {
+     "text": "The matching is lexical:",
+     "from": 5817,
+     "to": 5874
+    },
+    {
+     "text": "shared words, not meaning.",
+     "from": 5874,
+     "to": 5926
+    },
+    {
+     "text": "It missed three paraphrases.",
+     "from": 5926,
+     "to": 5990
+    },
+    {
+     "text": "That is why close calls go to",
+     "from": 5990,
+     "to": 6052
+    },
+    {
+     "text": "a person.",
+     "from": 6052,
+     "to": 6082
+    }
+   ],
+   "words": [
+    {
+     "w": "The",
+     "f": 5817
+    },
+    {
+     "w": "matching",
+     "f": 5821
+    },
+    {
+     "w": "is",
+     "f": 5835
+    },
+    {
+     "w": "lexical:",
+     "f": 5841
+    },
+    {
+     "w": "shared",
+     "f": 5874
+    },
+    {
+     "w": "words,",
+     "f": 5886
+    },
+    {
+     "w": "not",
+     "f": 5900
+    },
+    {
+     "w": "meaning.",
+     "f": 5905
+    },
+    {
+     "w": "It",
+     "f": 5926
+    },
+    {
+     "w": "missed",
+     "f": 5938
+    },
+    {
+     "w": "three",
+     "f": 5948
+    },
+    {
+     "w": "paraphrases.",
+     "f": 5958
+    },
+    {
+     "w": "That",
+     "f": 5990
+    },
+    {
+     "w": "is",
+     "f": 6011
+    },
+    {
+     "w": "why",
+     "f": 6015
+    },
+    {
+     "w": "close",
+     "f": 6021
+    },
+    {
+     "w": "calls",
+     "f": 6032
+    },
+    {
+     "w": "go",
+     "f": 6042
+    },
+    {
+     "w": "to",
+     "f": 6047
+    },
+    {
+     "w": "a",
+     "f": 6052
+    },
+    {
+     "w": "person.",
+     "f": 6057
+    }
+   ]
+  },
+  {
+   "id": "b19_close",
+   "from": 6095,
+   "dur": 332,
+   "vo": 6103,
+   "voDur": 312,
+   "caps": [
+    {
+     "text": "Who is working on the support goal?",
+     "from": 6107,
+     "to": 6180
+    },
+    {
+     "text": "Now Maya can answer at a glance.",
+     "from": 6180,
+     "to": 6266
+    },
+    {
+     "text": "Starmap links the work itself,",
+     "from": 6266,
+     "to": 6337
+    },
+    {
+     "text": "and shows which goals nobody is working on.",
+     "from": 6337,
+     "to": 6425
+    }
+   ],
+   "words": [
+    {
+     "w": "Who",
+     "f": 6107
+    },
+    {
+     "w": "is",
+     "f": 6109
+    },
+    {
+     "w": "working",
+     "f": 6114
+    },
+    {
+     "w": "on",
+     "f": 6125
+    },
+    {
+     "w": "the",
+     "f": 6128
+    },
+    {
+     "w": "support",
+     "f": 6133
+    },
+    {
+     "w": "goal?",
+     "f": 6146
+    },
+    {
+     "w": "Now",
+     "f": 6180
+    },
+    {
+     "w": "Maya",
+     "f": 6196
+    },
+    {
+     "w": "can",
+     "f": 6207
+    },
+    {
+     "w": "answer",
+     "f": 6213
+    },
+    {
+     "w": "at",
+     "f": 6224
+    },
+    {
+     "w": "a",
+     "f": 6232
+    },
+    {
+     "w": "glance.",
+     "f": 6239
+    },
+    {
+     "w": "Starmap",
+     "f": 6266
+    },
+    {
+     "w": "links",
+     "f": 6290
+    },
+    {
+     "w": "the",
+     "f": 6300
+    },
+    {
+     "w": "work",
+     "f": 6304
+    },
+    {
+     "w": "itself,",
+     "f": 6314
+    },
+    {
+     "w": "and",
+     "f": 6337
+    },
+    {
+     "w": "shows",
+     "f": 6342
+    },
+    {
+     "w": "which",
+     "f": 6351
+    },
+    {
+     "w": "goals",
+     "f": 6360
+    },
+    {
+     "w": "nobody",
+     "f": 6373
+    },
+    {
+     "w": "is",
+     "f": 6385
+    },
+    {
+     "w": "working",
+     "f": 6390
+    },
+    {
+     "w": "on.",
+     "f": 6403
+    }
+   ]
+  }
+ ]
+}
