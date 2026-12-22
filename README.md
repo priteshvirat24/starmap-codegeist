@@ -11,6 +11,7 @@ and shows which goals nobody is working on.
 [![Devpost](https://img.shields.io/badge/Codegeist%202026-Devpost-003E54?logo=devpost)](https://devpost.com/software/starmap)
 [![Built on Forge](https://img.shields.io/badge/Built%20on-Atlassian%20Forge-0052CC?logo=atlassian)](https://developer.atlassian.com/platform/forge/)
 ![Tests](https://img.shields.io/badge/tests-45%20passing-2E7D32)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 <a href="https://youtu.be/HNUuIOCHqY8"><img src="submission/images/live-map-now-try.jpg" alt="Starmap on a live Jira site: goals with their linked work, a 'Not linked to a goal' tray, and the alignment score" width="860"></a>
 
@@ -154,6 +155,9 @@ Then open **Apps → Starmap** in Jira and click **Load demo data**.
 
 ## Privacy
 All data stays inside Atlassian: Jira issue properties and Forge storage on your site. Details in [PRIVACY.md](PRIVACY.md) and [TERMS.md](TERMS.md).
+
+## License
+[MIT](LICENSE)
 
 ---
 
